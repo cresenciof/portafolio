@@ -25,17 +25,23 @@ header p b{color:var(--ink);font-weight:500}
 .prose p b{font-weight:500}
 
 /* work list */
-.work a.item{display:grid;grid-template-columns:52px 1fr auto;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);transition:.25s;position:relative}
-.work a.item:last-child{border-bottom:1px solid var(--line)}
-.work a.item:hover{padding-left:10px}
+.work .item{display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);position:relative}
+.work .item:last-child{border-bottom:1px solid var(--line)}
 .work .yr{font-family:var(--mono);font-size:12px;color:var(--dim)}
 .work h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15}
 .work .desc{color:var(--muted);font-size:15px;margin-top:6px;max-width:520px}
 .work .stk{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:9px}
+
+/* Linked variant. Only a project with a real destination becomes an
+   anchor, so the hover affordance never promises a click that does
+   nothing. */
+.work a.item{grid-template-columns:52px 1fr auto;transition:.25s}
+.work a.item:hover{padding-left:10px}
+.work a.item:hover h3{color:var(--accent)}
 .work .arrow{font-family:var(--mono);color:var(--dim);font-size:15px;transition:.25s;align-self:center}
 .work a.item:hover .arrow{color:var(--accent);transform:translate(4px,-4px)}
-.work a.item:hover h3{color:var(--accent)}
-@media(max-width:600px){.work a.item{grid-template-columns:1fr;gap:6px}.work .arrow{display:none}}
+
+@media(max-width:600px){.work .item,.work a.item{grid-template-columns:1fr;gap:6px}.work .arrow{display:none}}
 
 /* experience */
 .xp .row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
