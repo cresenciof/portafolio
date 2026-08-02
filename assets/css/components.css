@@ -30,7 +30,16 @@ header p b{color:var(--ink);font-weight:500}
 .work .yr{font-family:var(--mono);font-size:12px;color:var(--dim)}
 .work h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15}
 .work .desc{color:var(--muted);font-size:15px;margin-top:6px;max-width:520px}
-.work .stk{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:9px}
+.work .stk{margin-top:11px}
+
+/* Technology chips. Scannable at a glance: a reader looking for one stack
+   spots it without reading the line. */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{
+  font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--dim);
+  background:var(--paper);border:1px solid var(--line);border-radius:3px;
+  padding:3px 8px;white-space:nowrap;
+}
 
 /* Linked variant. Only a project with a real destination becomes an
    anchor, so the hover affordance never promises a click that does
