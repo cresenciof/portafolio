@@ -128,18 +128,32 @@
 <section id="work">
   <div class="wrap">
     <h2 class="lead reveal">Selected work</h2>
-    <!-- Projects render as plain articles while no public URL exists. To
-         make one clickable, swap <article class="item"> for
-         <a class="item" href="URL"> and append
-         <span class="arrow" aria-hidden="true">↗</span> before the close. -->
+    <!-- A project gets a screenshot and a links row only when it has a
+         live, public destination. Entries for retired or internal work stay
+         text-only rather than linking somewhere that no longer exists.
+         Screenshots are 1200x750 WebP in assets/work/. -->
     <div class="work reveal">
       <article class="item">
         <span class="yr">2021–26</span>
-        <div><h3>Spot2Nite</h3><div class="desc">Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.</div><div class="stk chips"><span>React Native</span><span>Next.js</span><span>Elixir/Phoenix</span><span>GraphQL</span><span>Stripe</span><span>AWS</span></div></div>
+        <div><h3>Spot2Nite</h3><div class="desc">Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.</div>
+          <img class="shot" src="assets/work/spot2nite.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Spot2Nite search results for Texas: RV park listings with nightly prices next to a map of priced pins.">
+          <div class="stk chips"><span>React Native</span><span>Next.js</span><span>Elixir/Phoenix</span><span>GraphQL</span><span>Stripe</span><span>AWS</span></div>
+          <div class="links">
+            <a href="https://www.spot2nite.com/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+            <a href="https://apps.apple.com/us/app/spot2nite/id1498965066" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+            <a href="https://play.google.com/store/apps/details?id=com.spot2nite" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+          </div>
+        </div>
       </article>
       <article class="item">
         <span class="yr">2025–26</span>
-        <div><h3>FleetSync</h3><div class="desc">Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.</div><div class="stk chips"><span>Next.js</span><span>Turborepo</span><span>Node.js</span><span>Stripe</span><span>SendGrid</span></div></div>
+        <div><h3>FleetSync</h3><div class="desc">Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.</div>
+          <img class="shot" src="assets/work/fleetsync.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar.">
+          <div class="stk chips"><span>Next.js</span><span>Turborepo</span><span>Node.js</span><span>Stripe</span><span>SendGrid</span></div>
+          <div class="links">
+            <a href="https://fleet-sync.co/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+          </div>
+        </div>
       </article>
       <article class="item">
         <span class="yr">2020–21</span>

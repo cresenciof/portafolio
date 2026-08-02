@@ -41,16 +41,20 @@ header p b{color:var(--ink);font-weight:500}
   padding:3px 8px;white-space:nowrap;
 }
 
-/* Linked variant. Only a project with a real destination becomes an
-   anchor, so the hover affordance never promises a click that does
-   nothing. */
-.work a.item{grid-template-columns:52px 1fr auto;transition:.25s}
-.work a.item:hover{padding-left:10px}
-.work a.item:hover h3{color:var(--accent)}
-.work .arrow{font-family:var(--mono);color:var(--dim);font-size:15px;transition:.25s;align-self:center}
-.work a.item:hover .arrow{color:var(--accent);transform:translate(4px,-4px)}
+/* Project screenshot. width/height are set on the element so the browser
+   reserves the box before the image arrives and the page does not jump. */
+.work .shot{
+  display:block;width:100%;height:auto;margin-top:16px;
+  border:1px solid var(--line);border-radius:4px;background:var(--paper);
+}
 
-@media(max-width:600px){.work .item,.work a.item{grid-template-columns:1fr;gap:6px}.work .arrow{display:none}}
+/* Destination links. Only projects with a live, public URL get these, so a
+   listed link always goes somewhere real. */
+.work .links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-family:var(--mono);font-size:12px}
+.work .links a{color:var(--accent);border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .2s}
+.work .links a:hover{border-color:var(--accent)}
+
+@media(max-width:600px){.work .item{grid-template-columns:1fr;gap:6px}}
 
 /* experience */
 .xp .row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
