@@ -1,0 +1,24 @@
+{
+  "name": "Cresencio Vázquez Flores — Senior Full-Stack Software Engineer",
+  "short_name": "Cresencio VF",
+  "description": "Portfolio of Cresencio Vázquez Flores, senior full-stack software engineer.",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/assets/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#f5f4f0",
+  "background_color": "#f5f4f0",
+  "display": "standalone"
+}
