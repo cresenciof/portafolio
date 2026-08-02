@@ -19,3 +19,14 @@ a:focus-visible{scroll-margin-top:96px;scroll-margin-bottom:24px}
 
 /* Available to screen readers, hidden visually. */
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Honor the operating-system reduced-motion preference (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
