@@ -16,6 +16,7 @@ assets/css/base.css        reset, document defaults, a11y utilities
 assets/css/layout.css      structural chrome: skip link, nav, sections, footer
 assets/css/components.css  hero, stats, work, experience, skills, contact
 assets/js/reveal.js        scroll reveal via IntersectionObserver
+assets/js/year.js          keeps the footer copyright year current
 assets/favicon.svg         CV monogram
 public/                    downloadable CV
 robots.txt, sitemap.xml    crawler directives
@@ -59,3 +60,6 @@ The page targets WCAG 2.2 AA. Decisions worth preserving when editing:
 - Every interactive element needs a visible focus state. The global
   `:focus-visible` rule covers this; do not override it with
   `outline: none`.
+- The footer year ships as static markup that `year.js` overwrites. Keep
+  the static value in `index.html` — it is the no-script fallback, not
+  dead code.
