@@ -73,9 +73,25 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/components.css">
-<!-- Marks scripting as available before first paint, so the reveal
-     animation can hide content without risking a blank page. -->
-<script>document.documentElement.classList.add('js')</script>
+<!-- Marks scripting as available before first paint, so the reveal effect can
+     hide content without a flash of it appearing first.
+
+     Two guards stop that from ever stranding the page blank. The class is not
+     set at all where IntersectionObserver is missing, and if reveal.js never
+     runs — 404, parse error, blocking extension — the load handler drops the
+     class and the page paints in full. Setting the class unconditionally, as
+     this did before, meant any failure in reveal.js left every section at
+     opacity 0 permanently. -->
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('js');
+  addEventListener('load', function () {
+    if (!root.hasAttribute('data-reveal-ready')) root.classList.remove('js');
+  });
+})();
+</script>
 </head>
 <body>
 

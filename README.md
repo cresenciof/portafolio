@@ -116,11 +116,25 @@ Two things to know:
 
 The page targets WCAG 2.2 AA. Decisions worth preserving when editing:
 
-- `--dim` and `--muted` both clear 4.5:1 against `--bg`. Verify any new
-  color pair before using it for text.
-- Content is only hidden by the reveal effect when the `js` class is
-  present, so a script failure never blanks the page. Keep the inline
-  class-setting script in `<head>`.
+- Text tiers against `--bg` are `--ink` 15.9:1, `--muted` 7.3:1 and `--dim`
+  6.6:1. They deliberately sit well above the 4.5:1 AA floor rather than on
+  it — `--dim` carries the 11px chips. Verify any new color pair before
+  using it for text.
+- **Content must never depend on JavaScript to be readable.** Three guards
+  enforce this, and all three have to stay:
+  1. The inline `<head>` script adds the `js` class only when
+     `IntersectionObserver` exists.
+  2. It also removes that class on `window.load` unless `reveal.js` set
+     `data-reveal-ready`, so a 404 or parse error un-hides the page.
+  3. The `prefers-reduced-motion` block forces `.reveal` opaque with
+     `!important`, since reduced motion must not wait on the observer.
+
+  Setting the `js` class unconditionally — as this once did — means any
+  failure in `reveal.js` leaves every section at `opacity: 0` forever.
+- `reveal.js` uses `threshold: 0`, not a ratio. The work and personal lists
+  are taller than the viewport, so their intersection ratio rises slowly: at
+  `0.12` the 1923px work block only fired 231px in, and its top read as
+  blank while scrolling into it.
 - Project entries are `<article>`, not links, because they have no
   destination. Promote one to `<a class="item" href="…">` only when a real
   URL exists — the linked styling is already in `components.css`.

@@ -89,11 +89,16 @@ header p b{color:var(--ink);font-weight:500}
 
 /* Scroll reveal. Content is only hidden when scripting is confirmed
    available, so a script failure leaves the page fully readable
-   instead of blank. */
+   instead of blank. See the guards in index.html and reveal.js. */
 .reveal{transition:opacity .8s ease,transform .8s ease}
 .js .reveal{opacity:0;transform:translateY(16px)}
 .js .reveal.in{opacity:1;transform:none}
 
+/* Reduced motion opts out of hiding entirely rather than just shortening the
+   fade — otherwise content would still wait on the observer to appear.
+   !important because this ties on specificity with the rule above and would
+   otherwise win only by source order, which a later edit could silently
+   reverse. It also has to beat .js .reveal.in, which is more specific. */
 @media (prefers-reduced-motion: reduce){
-  .js .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:1 !important;transform:none !important}
 }
