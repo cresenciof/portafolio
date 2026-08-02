@@ -18,7 +18,6 @@ assets/css/components.css  hero, stats, work, experience, skills, contact
 assets/js/reveal.js        scroll reveal via IntersectionObserver
 assets/js/year.js          keeps the footer copyright year current
 assets/favicon.svg         CV monogram
-assets/CV_*.pdf            downloadable CV
 robots.txt, sitemap.xml    crawler directives
 ```
 
@@ -49,10 +48,21 @@ with `{"outputDirectory": "."}`.
 2. **Add a share image.** Create `assets/og-image.png` at 1200×630, then
    uncomment the `og:image` block in `index.html`.
 
-3. **Add the GitHub profile URL.** A markup comment marks the spot in the
-   contact section.
+3. **Update `sitemap.xml`** `lastmod` when content changes.
 
-4. **Update `sitemap.xml`** `lastmod` when content changes.
+## The CV lives outside this repo
+
+The CV is hosted on Google Drive and linked from the hero and contact
+sections. It is deliberately not committed here, and `*.pdf` is ignored to
+keep it that way.
+
+Two reasons. It carries a personal phone number, which a page served from
+an indexed domain hands straight to scrapers. And it quotes employer
+metrics, which do not belong in a public repository. Hosting it externally
+also means access can be revoked without a redeploy.
+
+To swap it, replace the Drive URL in the two `CV (PDF)` links in
+`index.html`.
 
 ## Accessibility notes
 

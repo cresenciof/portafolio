@@ -19,3 +19,7 @@ dist/
 .env
 .env.local
 .vercel
+
+# Never commit the CV. It carries a personal phone number and employer
+# metrics; it is hosted externally and linked from index.html instead.
+*.pdf
