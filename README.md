@@ -92,6 +92,26 @@ also means access can be revoked without a redeploy.
 To swap it, replace the Drive URL in the two `CV (PDF)` links in
 `index.html`.
 
+## Analytics
+
+Vercel Web Analytics and Speed Insights are loaded from `index.html` as two
+deferred scripts. No npm package and no build step: the dashboard also
+offers an `@vercel/analytics` + `inject()` flow, but that assumes a bundler
+this project does not have.
+
+Both scripts are additive — the page does not depend on them, and their
+paths 404 harmlessly when previewing locally.
+
+Two things to know:
+
+- **Web Analytics must be enabled in the Vercel dashboard**, and its routes
+  only appear *after the next deployment*. Probing the URL before deploying
+  will return 404 even when it is correctly enabled.
+- The dashboard also exposes a **project-unique script path** such as
+  `/AbC123xy/script.js`. It behaves identically to `/_vercel/insights/script.js`
+  but is not on ad-blocker filter lists, so it captures traffic the stable
+  path misses. Swap it in when convenient — it is a one-line change.
+
 ## Accessibility notes
 
 The page targets WCAG 2.2 AA. Decisions worth preserving when editing:

@@ -207,5 +207,14 @@
 
 <script src="assets/js/reveal.js"></script>
 <script src="assets/js/year.js"></script>
+
+<!-- Vercel Web Analytics and Speed Insights. The inline shims queue any
+     calls made before the deferred scripts finish loading. Both paths only
+     resolve on the deployed site, so they 404 harmlessly in local preview.
+     These are additive: nothing on the page depends on them. -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
