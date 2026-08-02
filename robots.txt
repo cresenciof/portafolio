@@ -4,5 +4,12 @@ Allow: /
 # Build-time source for the share image, not a page.
 Disallow: /tools/
 
-# Keep this domain in sync with index.html and sitemap.xml.
+# Build inputs. Vercel serves the repository as-is, so these are reachable
+# over HTTP even though they are not pages. index.template.html in particular
+# would otherwise be indexable with its {{placeholders}} showing.
+Disallow: /index.template.html
+Disallow: /build.js
+Disallow: /i18n/
+
+# Keep this domain in sync with SITE in build.js.
 Sitemap: https://cresenciof.vercel.app/sitemap.xml

@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  GENERATED FILE — do not edit.
+
+  Rendered from index.template.html + i18n/<locale>.json by `node build.js`.
+  Any change made here is overwritten by the next build.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -9,16 +15,22 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f5f4f0">
 
-<!-- DEPLOYMENT: the canonical domain appears below in canonical, og:url and
-     the JSON-LD block. If it changes, update it here and in robots.txt and
-     sitemap.xml together. -->
+<!-- DEPLOYMENT: the canonical domain lives in build.js as SITE. Change it
+     there and rebuild; robots.txt and sitemap.xml must be updated by hand. -->
 <link rel="canonical" href="https://cresenciof.vercel.app/">
+
+<!-- Every localized page lists every version of itself, including itself.
+     Identical on both pages by design — that is what Google expects. -->
+<link rel="alternate" hreflang="en" href="https://cresenciof.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://cresenciof.vercel.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://cresenciof.vercel.app/">
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Cresencio Vázquez Flores — Senior Full-Stack Software Engineer">
 <meta property="og:description" content="8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles.">
 <meta property="og:url" content="https://cresenciof.vercel.app/">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_MX">
 <meta property="profile:first_name" content="Cresencio">
 <meta property="profile:last_name" content="Vázquez Flores">
 <!-- Social scrapers look for a publication date. og:type is profile, which
@@ -35,13 +47,14 @@
 <meta name="twitter:description" content="8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles.">
 <meta name="twitter:image" content="https://cresenciof.vercel.app/assets/og-image.png">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://cresenciof.vercel.app/",
+  "inLanguage": "en",
   "dateCreated": "2026-08-02T00:00:00-05:00",
   "dateModified": "2026-08-02T00:00:00-05:00",
   "mainEntity": {
@@ -69,10 +82,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/layout.css">
+<link rel="stylesheet" href="/assets/css/components.css">
 <!-- Marks scripting as available before first paint, so the reveal effect can
      hide content without a flash of it appearing first.
 
@@ -106,6 +119,14 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#contact" class="mail">Contact</a>
+    </div>
+    <!-- Sibling of .lk, not a child: .lk hides its links under 600px and a
+         language switcher that vanishes on mobile is no switcher at all.
+         No navigator.language redirect — the reader chooses. -->
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/" hreflang="en" lang="en" aria-current="true">EN</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="/es/" hreflang="es" lang="es">ES</a>
     </div>
   </div>
 </nav>
@@ -153,7 +174,7 @@
       <article class="item">
         <span class="yr">2021–26</span>
         <div><h3>Spot2Nite</h3><div class="desc">Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.</div>
-          <img class="shot" src="assets/work/spot2nite.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Spot2Nite search results: campground listings with photos and nightly prices beside a map of the United States dense with priced pins.">
+          <img class="shot" src="/assets/work/spot2nite.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Spot2Nite search results: campground listings with photos and nightly prices beside a map of the United States dense with priced pins.">
           <div class="stk chips"><span>React Native</span><span>Next.js</span><span>Elixir/Phoenix</span><span>GraphQL</span><span>Stripe</span><span>AWS</span></div>
           <div class="links">
             <a href="https://www.spot2nite.com/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
@@ -165,7 +186,7 @@
       <article class="item">
         <span class="yr">2025–26</span>
         <div><h3>FleetSync</h3><div class="desc">Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.</div>
-          <img class="shot" src="assets/work/fleetsync.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar.">
+          <img class="shot" src="/assets/work/fleetsync.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar.">
           <div class="stk chips"><span>Next.js</span><span>Turborepo</span><span>Node.js</span><span>Stripe</span><span>SendGrid</span></div>
           <div class="links">
             <a href="https://fleet-sync.co/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
@@ -196,7 +217,7 @@
       <article class="item">
         <span class="yr">2026</span>
         <div><h3>Echo Script</h3><div class="desc">Open-source macOS transcription app. Whisper runs fully offline on Apple Silicon through Apple's MLX; a Tauri/Rust shell spawns a Python sidecar and streams decoded segments live over local SSE. Distributed as a Homebrew cask.</div>
-          <img class="shot" src="assets/work/echo-script.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Echo Script transcribing an audio file, with timestamped transcript lines appearing beside a job list and progress bar.">
+          <img class="shot" src="/assets/work/echo-script.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Echo Script transcribing an audio file, with timestamped transcript lines appearing beside a job list and progress bar.">
           <div class="stk chips"><span>Tauri</span><span>Rust</span><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>MLX</span></div>
           <div class="links">
             <a href="https://github.com/cresenciof/echo-script" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
@@ -207,7 +228,7 @@
       <article class="item">
         <span class="yr">2026</span>
         <div><h3>QR Studio</h3><div class="desc">Dynamic QR code platform: on-brand code design, geography-based routing, and per-scan analytics. Codes stay editable after printing, so the destination can change without reissuing the code.</div>
-          <img class="shot" src="assets/work/qr-studio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="QR Studio landing page with a live preview panel rendering a generated dynamic QR code.">
+          <img class="shot" src="/assets/work/qr-studio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="QR Studio landing page with a live preview panel rendering a generated dynamic QR code.">
           <div class="stk chips"><span>Next.js</span><span>MongoDB</span></div>
           <div class="links">
             <a href="https://qrstudio.functionalforge.dev" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
@@ -266,8 +287,8 @@
   </div>
 </footer>
 
-<script src="assets/js/reveal.js"></script>
-<script src="assets/js/year.js"></script>
+<script src="/assets/js/reveal.js"></script>
+<script src="/assets/js/year.js"></script>
 
 <!-- Vercel Web Analytics and Speed Insights. The inline shims queue any
      calls made before the deferred scripts finish loading. Both paths only

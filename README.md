@@ -1,27 +1,45 @@
 # Portfolio — Cresencio Vázquez Flores
 
-Static single-page portfolio. No build step, no dependencies: open
-`index.html` or serve the folder with any static server.
+Static portfolio in English and Spanish. No framework and no dependencies —
+one Node script renders two pages from a single template.
 
 ```bash
-python3 -m http.server 8000   # then visit http://localhost:8000
+node build.js                  # regenerate the pages
+python3 -m http.server 8000    # then visit http://localhost:8000
 ```
+
+Serve the folder rather than opening the file directly: asset paths are
+root-absolute (`/assets/...`) so that `/es/` resolves them correctly, and
+`file://` cannot follow those.
 
 ## Structure
 
 ```
-index.html                 markup only
+index.template.html        SOURCE for both pages — edit this
+i18n/en.json               English copy
+i18n/es.json               Spanish copy
+build.js                   renders the template per locale
+
+index.html                 GENERATED — English, served at /
+es/index.html              GENERATED — Spanish, served at /es/
+sitemap.xml                GENERATED — both URLs with hreflang alternates
+
 assets/css/tokens.css      design tokens (color, type, layout scale)
 assets/css/base.css        reset, document defaults, a11y utilities
-assets/css/layout.css      structural chrome: skip link, nav, sections, footer
+assets/css/layout.css      structural chrome: skip link, nav, lang switcher, footer
 assets/css/components.css  hero, stats, work, experience, skills, contact
 assets/js/reveal.js        scroll reveal via IntersectionObserver
 assets/js/year.js          keeps the footer copyright year current
 assets/favicon.svg         CV monogram
 assets/og-image.png        1200x630 share card (generated, see below)
 tools/og-image.html        source for the share card
-robots.txt, sitemap.xml    crawler directives
+robots.txt                 crawler directives
 ```
+
+**`index.html`, `es/index.html` and `sitemap.xml` are build output.** Editing
+them works until the next `node build.js`, which silently discards the change.
+They carry a `GENERATED FILE` banner as a reminder. Edit
+`index.template.html` for structure and `i18n/*.json` for words.
 
 Stylesheets are layered and loaded in that order: tokens feed base, base
 feeds layout and components. Add new rules to the narrowest layer that
@@ -34,20 +52,73 @@ contents as the site root and `index.html` never ships. Keep static files
 under `assets/`. To override this explicitly instead, add a `vercel.json`
 with `{"outputDirectory": "."}`.
 
+## Internationalization
+
+English is the default and lives at `/`. Spanish lives at `/es/`. Separate
+URLs, not a JavaScript swap — a language toggle that rewrites the DOM leaves
+search engines with one page and one language, which is the whole reason to
+do this properly.
+
+**There is deliberately no `navigator.language` redirect.** Auto-redirecting
+sends Googlebot (which crawls from the US) somewhere the reader did not ask
+for, hides one language from the index, and traps anyone whose browser
+language does not match what they want to read. The switcher in the nav is
+the only way the language changes.
+
+### Adding or changing copy
+
+1. Add the key to **both** `i18n/en.json` and `i18n/es.json`.
+2. Reference it in `index.template.html` as `{{t.your_key}}`.
+3. Run `node build.js`.
+
+The build refuses to produce output when anything is off — a key present in
+one locale but not the other, an empty value, a placeholder with no matching
+value, or a substitution that breaks the JSON-LD block. A half-translated
+page should never be deployable.
+
+Values are inserted **raw, not escaped**, because several strings carry
+intentional markup (`<em>`, `<b>`, the contact `<a>`). The locale files are
+authored content in this repo; treat them as code, not as user input.
+
+Brand and product names that read identically in both languages — Spot2Nite,
+FleetSync, React, Stripe — stay literal in the template instead of becoming
+keys, so every key in the JSON is something a translator must actually
+translate.
+
+### Adding a third locale
+
+Add `i18n/<code>.json` with the full key set, then one entry to `LOCALES` in
+`build.js`. The hreflang block, `og:locale:alternate` and the sitemap all
+derive from that array. The nav switcher is the one place still written by
+hand in the template.
+
 ## Before deploying
 
-1. **Keep the canonical domain in sync.** It currently resolves to
-   `https://cresenciof.vercel.app` and appears in `index.html` (canonical,
-   Open Graph, JSON-LD), `robots.txt` and `sitemap.xml`. On a domain change,
-   replace every occurrence at once:
+1. **Keep the canonical domain in sync.** It lives in `build.js` as `SITE`
+   and flows into both pages and the sitemap. `robots.txt` is not generated,
+   so change it there too:
 
    ```bash
    OLD=https://cresenciof.vercel.app
    NEW=https://your-new-domain
-   grep -rl "$OLD" . --exclude-dir=.git | xargs sed -i '' "s|$OLD|$NEW|g"
+   grep -rl "$OLD" build.js robots.txt | xargs sed -i '' "s|$OLD|$NEW|g"
+   node build.js
    ```
 
-2. **Update `sitemap.xml`** `lastmod` when content changes.
+2. **Bump `LASTMOD`** in `build.js` when content changes, then rebuild.
+   `PUBLISHED` and `MODIFIED` live beside it. They are constants rather than
+   `new Date()` so that a rebuild with no edits produces a byte-identical
+   result and an empty diff.
+
+3. **Commit the generated files.** Vercel then needs no build command and no
+   `vercel.json`: it deploys the repo as-is and `/es/` resolves to
+   `es/index.html`. This is the recommended setup — it keeps the deploy path
+   identical to what it has always been.
+
+   To build on Vercel instead, set Build Command `node build.js` and Output
+   Directory `.`. Do **not** leave the output directory blank: with no
+   framework detected Vercel looks for `public/`, and if it ever finds one it
+   serves only that. See the warning below.
 
 ## Regenerating the share image
 

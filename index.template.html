@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!--
+  SOURCE FILE — edit this, never the generated pages.
+
+  `node build.js` renders this template once per locale in i18n/ and writes
+  index.html and es/index.html. Editing those directly is silently undone by
+  the next build.
+
+  Placeholders are {{name}} for per-locale values and {{t.key}} for text from
+  the locale JSON. Values are inserted raw, not escaped: several strings carry
+  intentional markup (<em>, <b>, <a>). The locale files are authored content
+  in this repo, not user input.
+
+  Brand and product names that read the same in both languages (Spot2Nite,
+  FleetSync, React, ...) stay literal here rather than becoming keys, so every
+  key in the JSON is something a translator actually has to translate.
+
+  Asset paths are root-absolute (/assets/...). Relative paths would resolve
+  against /es/ on the Spanish page and 404.
+-->
+<html lang="{{html_lang}}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{t.meta_title}}</title>
+<meta name="description" content="{{t.meta_description}}">
+<meta name="author" content="Cresencio Vázquez Flores">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f5f4f0">
+
+<!-- DEPLOYMENT: the canonical domain lives in build.js as SITE. Change it
+     there and rebuild; robots.txt and sitemap.xml must be updated by hand. -->
+<link rel="canonical" href="{{page_url}}">
+
+<!-- Every localized page lists every version of itself, including itself.
+     Identical on both pages by design — that is what Google expects. -->
+{{hreflang_links}}
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{t.meta_title}}">
+<meta property="og:description" content="{{t.og_description}}">
+<meta property="og:url" content="{{page_url}}">
+<meta property="og:locale" content="{{og_locale}}">
+<meta property="og:locale:alternate" content="{{og_locale_alternate}}">
+<meta property="profile:first_name" content="Cresencio">
+<meta property="profile:last_name" content="Vázquez Flores">
+<!-- Social scrapers look for a publication date. og:type is profile, which
+     has no date property of its own, so these carry it. -->
+<meta property="article:published_time" content="{{published_time}}">
+<meta property="article:modified_time" content="{{modified_time}}">
+<meta property="og:image" content="{{site}}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{t.og_image_alt}}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{t.meta_title}}">
+<meta name="twitter:description" content="{{t.og_description}}">
+<meta name="twitter:image" content="{{site}}/assets/og-image.png">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{page_url}}",
+  "inLanguage": "{{html_lang}}",
+  "dateCreated": "{{published_time}}",
+  "dateModified": "{{modified_time}}",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Cresencio Vázquez Flores",
+    "givenName": "Cresencio",
+    "familyName": "Vázquez Flores",
+    "jobTitle": "{{t.job_title}}",
+    "email": "mailto:cresenciofl@icloud.com",
+    "url": "{{page_url}}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cancún",
+      "addressCountry": "MX"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/cresenciof/",
+      "https://github.com/cresenciof"
+    ],
+    "knowsAbout": ["React", "Next.js", "React Native", "TypeScript", "Node.js", "Elixir", "Phoenix", "GraphQL", "PostgreSQL", "AWS"]
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/layout.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<!-- Marks scripting as available before first paint, so the reveal effect can
+     hide content without a flash of it appearing first.
+
+     Two guards stop that from ever stranding the page blank. The class is not
+     set at all where IntersectionObserver is missing, and if reveal.js never
+     runs — 404, parse error, blocking extension — the load handler drops the
+     class and the page paints in full. Setting the class unconditionally, as
+     this did before, meant any failure in reveal.js left every section at
+     opacity 0 permanently. -->
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('js');
+  addEventListener('load', function () {
+    if (!root.hasAttribute('data-reveal-ready')) root.classList.remove('js');
+  });
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">{{t.skip_link}}</a>
+
+<nav aria-label="{{t.nav_label}}">
+  <div class="inner">
+    <span class="nm">Cresencio Vázquez Flores</span>
+    <div class="lk">
+      <a href="#work">{{t.nav_work}}</a>
+      <a href="#personal">{{t.nav_personal}}</a>
+      <a href="#about">{{t.nav_about}}</a>
+      <a href="#experience">{{t.nav_experience}}</a>
+      <a href="#contact" class="mail">{{t.nav_contact}}</a>
+    </div>
+    <!-- Sibling of .lk, not a child: .lk hides its links under 600px and a
+         language switcher that vanishes on mobile is no switcher at all.
+         No navigator.language redirect — the reader chooses. -->
+    <div class="lang" role="group" aria-label="{{t.nav_lang_label}}">
+      <a href="/" hreflang="en" lang="en"{{en_current}}>EN</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="/es/" hreflang="es" lang="es"{{es_current}}>ES</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<header>
+  <div class="wrap">
+    <div class="avail reveal"><span class="dot"></span> {{t.hero_avail}}</div>
+    <h1 class="reveal">{{t.hero_title}}</h1>
+    <p class="reveal">{{t.hero_paragraph}}</p>
+    <div class="hero-links reveal">
+      <a href="#work">{{t.hero_cta_work}}</a>
+      <a href="mailto:cresenciofl@icloud.com">cresenciofl@icloud.com</a>
+      <a href="https://www.linkedin.com/in/cresenciof/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+      <a href="https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view" target="_blank" rel="noopener noreferrer">{{t.link_cv}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+    </div>
+    <div class="stats reveal">
+      <div class="s"><b>8+</b><span>{{t.stat_years}}</span></div>
+      <div class="s"><b>~100×</b><span>{{t.stat_growth}}</span></div>
+      <div class="s"><b>35K+</b><span>{{t.stat_bookings}}</span></div>
+      <div class="s"><b>2</b><span>{{t.stat_products}}</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="lead reveal">{{t.about_heading}}</h2>
+    <div class="prose reveal">
+      <p>{{t.about_p1}}</p>
+      <p>{{t.about_p2}}</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="lead reveal">{{t.work_heading}}</h2>
+    <!-- A project gets a screenshot and a links row only when it has a
+         live, public destination. Entries for retired or internal work stay
+         text-only rather than linking somewhere that no longer exists.
+         Screenshots are 1200x750 WebP in assets/work/. -->
+    <div class="work reveal">
+      <article class="item">
+        <span class="yr">2021–26</span>
+        <div><h3>Spot2Nite</h3><div class="desc">{{t.work_spot2nite}}</div>
+          <img class="shot" src="/assets/work/spot2nite.webp" width="1200" height="750" loading="lazy" decoding="async" alt="{{t.alt_spot2nite}}">
+          <div class="stk chips"><span>React Native</span><span>Next.js</span><span>Elixir/Phoenix</span><span>GraphQL</span><span>Stripe</span><span>AWS</span></div>
+          <div class="links">
+            <a href="https://www.spot2nite.com/" target="_blank" rel="noopener noreferrer">{{t.link_live}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+            <a href="https://apps.apple.com/us/app/spot2nite/id1498965066" target="_blank" rel="noopener noreferrer">{{t.link_appstore}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+            <a href="https://play.google.com/store/apps/details?id=com.spot2nite" target="_blank" rel="noopener noreferrer">{{t.link_googleplay}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <span class="yr">2025–26</span>
+        <div><h3>FleetSync</h3><div class="desc">{{t.work_fleetsync}}</div>
+          <img class="shot" src="/assets/work/fleetsync.webp" width="1200" height="750" loading="lazy" decoding="async" alt="{{t.alt_fleetsync}}">
+          <div class="stk chips"><span>Next.js</span><span>Turborepo</span><span>Node.js</span><span>Stripe</span><span>SendGrid</span></div>
+          <div class="links">
+            <a href="https://fleet-sync.co/" target="_blank" rel="noopener noreferrer">{{t.link_live}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <span class="yr">2020–21</span>
+        <div><h3>Reciprocal</h3><div class="desc">{{t.work_reciprocal}}</div><div class="stk chips"><span>React Native</span><span>React</span><span>Node.js</span></div></div>
+      </article>
+      <article class="item">
+        <span class="yr">2019–20</span>
+        <div><h3>{{t.work_drilling_title}}</h3><div class="desc">{{t.work_drilling}}</div><div class="stk chips"><span>Vue.js</span><span>Node/Express</span><span>WebSockets</span><span>Three.js</span></div></div>
+      </article>
+      <article class="item">
+        <span class="yr">2018–20</span>
+        <div><h3>Telweb &amp; Colegio Inglés</h3><div class="desc">{{t.work_telweb}}</div><div class="stk chips"><span>Next.js</span><span>NestJS</span><span>Laravel</span><span>MikroTik RouterOS</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="personal">
+  <div class="wrap">
+    <h2 class="lead reveal">{{t.personal_heading}}</h2>
+    <p class="intro reveal">{{t.personal_intro}}</p>
+    <div class="work reveal">
+      <article class="item">
+        <span class="yr">2026</span>
+        <div><h3>Echo Script</h3><div class="desc">{{t.personal_echo}}</div>
+          <img class="shot" src="/assets/work/echo-script.webp" width="1200" height="750" loading="lazy" decoding="async" alt="{{t.alt_echo}}">
+          <div class="stk chips"><span>Tauri</span><span>Rust</span><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>MLX</span></div>
+          <div class="links">
+            <a href="https://github.com/cresenciof/echo-script" target="_blank" rel="noopener noreferrer">{{t.link_source}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+            <a href="https://github.com/cresenciof/echo-script/releases" target="_blank" rel="noopener noreferrer">{{t.link_releases}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <span class="yr">2026</span>
+        <div><h3>QR Studio</h3><div class="desc">{{t.personal_qrstudio}}</div>
+          <img class="shot" src="/assets/work/qr-studio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="{{t.alt_qrstudio}}">
+          <div class="stk chips"><span>Next.js</span><span>MongoDB</span></div>
+          <div class="links">
+            <a href="https://qrstudio.functionalforge.dev" target="_blank" rel="noopener noreferrer">{{t.link_live}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="lead reveal">{{t.experience_heading}}</h2>
+    <div class="xp reveal">
+      <div class="row"><div class="when">{{t.xp1_when}}</div><div><div class="co">Spot2Nite Inc.</div><div class="rl">{{t.xp1_role}}</div></div></div>
+      <div class="row"><div class="when">{{t.xp2_when}}</div><div><div class="co">Foxlabs Developers</div><div class="rl">{{t.xp2_role}}</div></div></div>
+      <div class="row"><div class="when">{{t.xp3_when}}</div><div><div class="co">Pingala</div><div class="rl">{{t.xp3_role}}</div></div></div>
+      <div class="row"><div class="when">{{t.xp4_when}}</div><div><div class="co">Broxia Intelligence</div><div class="rl">{{t.xp4_role}}</div></div></div>
+      <div class="row"><div class="when">{{t.xp5_when}}</div><div><div class="co">Colegio Inglés · Telweb</div><div class="rl">{{t.xp5_role}}</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="lead reveal">{{t.skills_heading}}</h2>
+    <div class="reveal">
+      <div class="skillrow"><div class="k">{{t.skills_frontend}}</div><div class="v chips"><span>React</span><span>Next.js</span><span>React Native</span><span>TypeScript</span><span>Vue.js</span><span>Three.js</span></div></div>
+      <div class="skillrow"><div class="k">{{t.skills_backend}}</div><div class="v chips"><span>Node.js</span><span>Express</span><span>NestJS</span><span>Elixir/Phoenix</span><span>GraphQL</span><span>REST</span><span>Laravel</span></div></div>
+      <div class="skillrow"><div class="k">{{t.skills_data}}</div><div class="v chips"><span>PostgreSQL</span><span>MySQL</span><span>Mnesia</span><span>AWS</span><span>Vercel</span><span>CI/CD</span><span>OpenTelemetry</span></div></div>
+      <div class="skillrow"><div class="k">{{t.skills_product}}</div><div class="v chips"><span>Stripe</span><span>WebSockets</span><span>SSR</span><span>SEO</span><span>Testing</span><span>Security</span><span>{{t.skills_ai_chip}}</span></div></div>
+      <div class="skillrow"><div class="k">{{t.skills_education}}</div><div class="v">{{t.skills_education_value}}</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <h2 class="lead">{{t.contact_heading}}</h2>
+    <p class="statement">{{t.contact_statement}}</p>
+    <div class="sub">{{t.contact_sub}}</div>
+    <div class="row">
+      <a href="https://www.linkedin.com/in/cresenciof/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+      <a href="https://github.com/cresenciof" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+      <a href="https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view" target="_blank" rel="noopener noreferrer">{{t.link_cv}} <span aria-hidden="true">↗</span><span class="visually-hidden">{{t.a11y_new_tab}}</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Cresencio Vázquez Flores</span>
+    <span>{{t.footer_location}}</span>
+  </div>
+</footer>
+
+<script src="/assets/js/reveal.js"></script>
+<script src="/assets/js/year.js"></script>
+
+<!-- Vercel Web Analytics and Speed Insights. The inline shims queue any
+     calls made before the deferred scripts finish loading. Both paths only
+     resolve on the deployed site, so they 404 harmlessly in local preview.
+     These are additive: nothing on the page depends on them. -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

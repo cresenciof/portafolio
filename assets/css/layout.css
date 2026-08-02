@@ -11,6 +11,14 @@ nav .lk{display:flex;gap:24px;font-family:var(--mono);font-size:12.5px;color:var
 nav .lk a{transition:color .2s} nav .lk a:hover{color:var(--ink)}
 @media(max-width:600px){nav .lk a:not(.mail){display:none}}
 
+/* Language switcher. Kept outside .lk on purpose — .lk hides its links under
+   600px, and a switcher that disappears on mobile is not a switcher. */
+nav .lang{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+nav .lang a{transition:color .2s}
+nav .lang a:hover{color:var(--ink)}
+nav .lang a[aria-current]{color:var(--ink);font-weight:500}
+nav .lang .sep{color:var(--line)}
+
 section{padding:80px 0}
 
 footer{border-top:1px solid var(--line);padding:26px 0}
