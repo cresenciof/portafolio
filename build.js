@@ -116,6 +116,46 @@ function hreflangLinks() {
   return lines.join('\n');
 }
 
+/**
+ * The dark palette is declared twice in tokens.css — once for [data-theme="dark"]
+ * (the JS path) and once inside the prefers-color-scheme media query (the
+ * no-JS path). Plain CSS has no way to share them. Drift between the two is
+ * invisible in normal use: you would only see it by disabling JavaScript on a
+ * dark-mode machine, which nobody does on purpose.
+ */
+function assertDarkPaletteInSync() {
+  const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'tokens.css'), 'utf8');
+
+  const grab = (label, re) => {
+    const match = css.match(re);
+    if (!match) throw new Error(`tokens.css: could not find the ${label} dark block`);
+    return match[1]
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .split(';')
+      .map((d) => d.trim().replace(/\s+/g, ' '))
+      .filter(Boolean)
+      .sort();
+  };
+
+  const explicit = grab('[data-theme="dark"]', /:root\[data-theme="dark"\]\s*\{([^}]*)\}/);
+  const system = grab('prefers-color-scheme', /:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/);
+
+  const only = (a, b) => a.filter((d) => !b.includes(d));
+  const missingFromSystem = only(explicit, system);
+  const missingFromExplicit = only(system, explicit);
+
+  if (missingFromSystem.length || missingFromExplicit.length) {
+    const detail = [
+      ...missingFromSystem.map((d) => `  only in [data-theme="dark"]:  ${d}`),
+      ...missingFromExplicit.map((d) => `  only in the media query:     ${d}`),
+    ].join('\n');
+    throw new Error(
+      `tokens.css: the two dark-theme blocks have drifted apart.\n${detail}\n` +
+        '  Both must declare the same values — see the note above them.'
+    );
+  }
+}
+
 /** Catches an injected value that breaks the structured-data block. */
 function assertValidJsonLd(html, label) {
   const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -166,6 +206,7 @@ function main() {
     data: readJson(path.join(ROOT, 'i18n', `${locale.code}.json`)),
   }));
   assertKeyParity(dicts);
+  assertDarkPaletteInSync();
 
   const alternates = hreflangLinks();
   const written = [];

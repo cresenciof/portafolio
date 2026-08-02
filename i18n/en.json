@@ -13,6 +13,8 @@
   "nav_about": "About",
   "nav_experience": "Experience",
   "nav_contact": "Contact",
+  "theme_to_dark": "Switch to dark theme",
+  "theme_to_light": "Switch to light theme",
   "a11y_new_tab": "(opens in a new tab)",
   "hero_avail": "Available for senior full-stack roles · Remote",
   "hero_title": "Senior full-stack engineer<br>building web &amp; mobile products <em>end to end.</em>",

@@ -4,7 +4,7 @@
 /* hero */
 header{padding:120px 0 90px}
 .avail{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:9px;margin-bottom:34px}
-.avail .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(61,90,58,.16)}
+.avail .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
 h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6.5vw,60px);line-height:1.08;letter-spacing:-.5px}
 h1 em{font-style:italic;color:var(--accent)}
 header p{margin-top:28px;max-width:600px;color:var(--muted);font-size:19px}
@@ -21,7 +21,7 @@ header p b{color:var(--ink);font-weight:500}
 /* section heading */
 .lead{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:34px;display:flex;align-items:center;gap:12px}
 .lead::before{content:"";width:22px;height:1px;background:var(--accent)}
-.prose p{color:#2c2e30;font-size:18px;margin-bottom:18px;max-width:640px}
+.prose p{color:var(--ink-soft);font-size:18px;margin-bottom:18px;max-width:640px}
 .prose p b{font-weight:500}
 
 /* work list */
@@ -43,10 +43,15 @@ header p b{color:var(--ink);font-weight:500}
 
 /* Screenshot. width/height are set on the element so the browser reserves
    the box before the image arrives and the page does not jump. Shared by
-   the work and personal-project sections. */
+   the work and personal-project sections.
+
+   Screenshots are light-content images, so on a dark page they read as
+   floating panels. --shot-shadow seats them: none on paper, a soft drop in
+   dark. The --line border does the rest. */
 .shot{
   display:block;width:100%;height:auto;margin-top:16px;
   border:1px solid var(--line);border-radius:4px;background:var(--paper);
+  box-shadow:var(--shot-shadow);
 }
 
 /* Destination links. Only projects with a live, public URL get these, so a
@@ -73,7 +78,7 @@ header p b{color:var(--ink);font-weight:500}
 .skillrow{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
 .skillrow:last-child{border-bottom:1px solid var(--line)}
 .skillrow .k{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
-.skillrow .v{color:#2c2e30;font-size:15.5px}
+.skillrow .v{color:var(--ink-soft);font-size:15.5px}
 @media(max-width:600px){.skillrow{grid-template-columns:1fr;gap:4px}}
 
 /* contact */

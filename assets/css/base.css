@@ -4,7 +4,20 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:#fff}
+/* --on-accent, not #fff: the dark accent is a light green, and white on it
+   measures 2.14:1. */
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* Theme change is animated, loading is not. theme.js adds this class for the
+   length of the toggle and removes it, so the first paint never cross-fades
+   from the wrong palette. The reduced-motion block below neutralises it. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after{
+  transition:background-color .28s ease,color .28s ease,
+             border-color .28s ease,box-shadow .28s ease !important;
+}
 
 /* Keyboard focus must always be visible (WCAG 2.4.7). */
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -29,4 +42,13 @@ a:focus-visible{scroll-margin-top:96px;scroll-margin-bottom:24px}
     transition-duration:.01ms !important;
     scroll-behavior:auto !important;
   }
+  /* The universal rule above is specificity (0,0,0) and cannot beat
+     `.theme-transition *` at (0,1,0) — both are !important, so specificity
+     decides. This repeats the selector to match, and wins on source order.
+     Without it the theme toggle would animate for a reader who asked for no
+     motion, which is the one case that must never happen. */
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after{transition-duration:.01ms !important}
 }

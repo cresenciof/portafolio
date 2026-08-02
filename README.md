@@ -30,6 +30,7 @@ assets/css/layout.css      structural chrome: skip link, nav, lang switcher, foo
 assets/css/components.css  hero, stats, work, experience, skills, contact
 assets/js/reveal.js        scroll reveal via IntersectionObserver
 assets/js/year.js          keeps the footer copyright year current
+assets/js/theme.js         light/dark toggle (theme itself resolves in <head>)
 assets/favicon.svg         CV monogram
 assets/og-image.png        1200x630 share card (generated, see below)
 tools/og-image.html        source for the share card
@@ -51,6 +52,38 @@ name it checks first. If that directory exists, Vercel serves *only* its
 contents as the site root and `index.html` never ships. Keep static files
 under `assets/`. To override this explicitly instead, add a `vercel.json`
 with `{"outputDirectory": "."}`.
+
+## Theming
+
+Light and dark, selected by `data-theme` on `<html>`. Light is the default;
+with no stored choice the site follows `prefers-color-scheme`.
+
+Everything theme-dependent lives in `tokens.css`. Components read tokens and
+never test the theme, so a new theme is one block in one file. If you find
+yourself writing a `[data-theme="dark"]` rule in `components.css`, add a
+token instead — that is how `--nav-bg`, `--ink-soft`, `--on-accent`,
+`--accent-glow` and `--shot-shadow` came to exist.
+
+The dark palette mirrors the light one's **contrast ratios**, not its
+lightness: `--muted` is 7.25:1 in light and 7.34:1 in dark, `--dim` 6.62 and
+6.65. The hierarchy reads the same in both.
+
+Three things that are easy to break:
+
+- **The anti-FOUC script must stay inline, blocking, and in `<head>`.**
+  It sets `data-theme` before the first paint. Move it, defer it, or make it
+  external and the page flashes the wrong palette on every load.
+- **The two dark blocks in `tokens.css` must stay identical.** One serves
+  `[data-theme="dark"]`, the other the no-JS media query. `build.js` fails
+  the build if they drift, because nothing else would ever catch it.
+- **The reduced-motion override needs its repeated selector.** The universal
+  `*` rule is specificity (0,0,0) and cannot beat `.theme-transition *` at
+  (0,1,0) — `!important` on both means specificity decides. Verified: with
+  only the universal rule the toggle still animated at 0.28s.
+
+`theme.js` only adds the button. Without it the page still renders in the
+right theme and still follows the system; the toggle stays hidden (same
+reasoning as the reveal guard — a control that cannot work is not shown).
 
 ## Internationalization
 
