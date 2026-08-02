@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# DEPLOYMENT: replace example.com with the real domain.
+Sitemap: https://example.com/sitemap.xml
