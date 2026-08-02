@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DEPLOYMENT: replace example.com with the real domain. -->
+<!-- Keep this domain in sync with index.html and robots.txt. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cresenciof.vercel.app/</loc>
