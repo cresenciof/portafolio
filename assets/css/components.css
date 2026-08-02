@@ -41,18 +41,23 @@ header p b{color:var(--ink);font-weight:500}
   padding:3px 8px;white-space:nowrap;
 }
 
-/* Project screenshot. width/height are set on the element so the browser
-   reserves the box before the image arrives and the page does not jump. */
-.work .shot{
+/* Screenshot. width/height are set on the element so the browser reserves
+   the box before the image arrives and the page does not jump. Shared by
+   the work and personal-project sections. */
+.shot{
   display:block;width:100%;height:auto;margin-top:16px;
   border:1px solid var(--line);border-radius:4px;background:var(--paper);
 }
 
 /* Destination links. Only projects with a live, public URL get these, so a
    listed link always goes somewhere real. */
-.work .links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-family:var(--mono);font-size:12px}
-.work .links a{color:var(--accent);border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .2s}
-.work .links a:hover{border-color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-family:var(--mono);font-size:12px}
+.links a{color:var(--accent);border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .2s}
+.links a:hover{border-color:var(--accent)}
+
+/* Personal projects reuse the work list styling; the heading and the intro
+   line carry the distinction, not a different visual language. */
+.intro{color:var(--muted);font-size:16px;max-width:620px;margin:-14px 0 30px}
 
 @media(max-width:600px){.work .item{grid-template-columns:1fr;gap:6px}}
 
