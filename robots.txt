@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
+# Build-time source for the share image, not a page.
+Disallow: /tools/
+
 # Keep this domain in sync with index.html and sitemap.xml.
 Sitemap: https://cresenciof.vercel.app/sitemap.xml

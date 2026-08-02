@@ -18,6 +18,8 @@ assets/css/components.css  hero, stats, work, experience, skills, contact
 assets/js/reveal.js        scroll reveal via IntersectionObserver
 assets/js/year.js          keeps the footer copyright year current
 assets/favicon.svg         CV monogram
+assets/og-image.png        1200x630 share card (generated, see below)
+tools/og-image.html        source for the share card
 robots.txt, sitemap.xml    crawler directives
 ```
 
@@ -45,10 +47,36 @@ with `{"outputDirectory": "."}`.
    grep -rl "$OLD" . --exclude-dir=.git | xargs sed -i '' "s|$OLD|$NEW|g"
    ```
 
-2. **Add a share image.** Create `assets/og-image.png` at 1200×630, then
-   uncomment the `og:image` block in `index.html`.
+2. **Update `sitemap.xml`** `lastmod` when content changes.
 
-3. **Update `sitemap.xml`** `lastmod` when content changes.
+## Regenerating the share image
+
+`assets/og-image.png` is rendered from `tools/og-image.html`, which reuses
+the site tokens so the card and the page share one design. It is built with
+headless Chrome rather than an SVG because the three webfonts are loaded
+from Google Fonts at render time — an SVG would fall back to whatever is
+installed locally and stop matching the site.
+
+Render at 2x and downscale, which gives noticeably cleaner text than
+rendering at 1x:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=2 --window-size=1200,630 \
+  --virtual-time-budget=6000 \
+  --screenshot=/tmp/og-2x.png \
+  "file://$PWD/tools/og-image.html"
+
+magick /tmp/og-2x.png -resize 1200x630 -strip -quality 92 assets/og-image.png
+```
+
+`--virtual-time-budget` matters: without it Chrome may screenshot before the
+webfonts finish loading, silently producing a card in fallback typefaces.
+
+After changing the image, re-scrape the URL in the
+[LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) — social
+platforms cache share cards aggressively.
 
 ## The CV lives outside this repo
 
