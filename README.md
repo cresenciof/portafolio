@@ -35,13 +35,15 @@ with `{"outputDirectory": "."}`.
 
 ## Before deploying
 
-1. **Replace the placeholder domain.** `https://cresenciof.vercel.app` appears in
-   `index.html` (canonical, Open Graph, JSON-LD), `robots.txt` and
-   `sitemap.xml`. Replace every occurrence:
+1. **Keep the canonical domain in sync.** It currently resolves to
+   `https://cresenciof.vercel.app` and appears in `index.html` (canonical,
+   Open Graph, JSON-LD), `robots.txt` and `sitemap.xml`. On a domain change,
+   replace every occurrence at once:
 
    ```bash
-   grep -rl 'example\.com' . --exclude-dir=.git \
-     | xargs sed -i '' 's|https://example\.com|https://YOUR-DOMAIN|g'
+   OLD=https://cresenciof.vercel.app
+   NEW=https://your-new-domain
+   grep -rl "$OLD" . --exclude-dir=.git | xargs sed -i '' "s|$OLD|$NEW|g"
    ```
 
 2. **Add a share image.** Create `assets/og-image.png` at 1200×630, then
