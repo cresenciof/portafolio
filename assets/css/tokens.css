@@ -1,7 +1,9 @@
 /* Design tokens: colors, typefaces and layout scale. */
 
 :root{
-  --bg:#f5f4f0; --paper:#faf9f6; --ink:#17181a; --muted:#6a6c6e; --dim:#9a9a95;
+  /* --dim stays warm and --muted stays cool so the two tiers remain
+     distinguishable now that both must clear 4.5:1 against --bg. */
+  --bg:#f5f4f0; --paper:#faf9f6; --ink:#17181a; --muted:#6a6c6e; --dim:#6f6f68;
   --line:#e1dfd8; --accent:#3d5a3a; /* restrained deep green, used sparingly */
   --serif:'Fraunces',Georgia,serif;
   --sans:'Inter',system-ui,sans-serif;
