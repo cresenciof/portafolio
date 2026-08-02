@@ -18,7 +18,7 @@ assets/css/components.css  hero, stats, work, experience, skills, contact
 assets/js/reveal.js        scroll reveal via IntersectionObserver
 assets/js/year.js          keeps the footer copyright year current
 assets/favicon.svg         CV monogram
-public/                    downloadable CV
+assets/CV_*.pdf            downloadable CV
 robots.txt, sitemap.xml    crawler directives
 ```
 
@@ -26,9 +26,16 @@ Stylesheets are layered and loaded in that order: tokens feed base, base
 feeds layout and components. Add new rules to the narrowest layer that
 fits.
 
+**Do not add a `public/` directory.** Vercel detects no framework here, so
+it falls back to looking for an output directory — and `public` is the
+name it checks first. If that directory exists, Vercel serves *only* its
+contents as the site root and `index.html` never ships. Keep static files
+under `assets/`. To override this explicitly instead, add a `vercel.json`
+with `{"outputDirectory": "."}`.
+
 ## Before deploying
 
-1. **Replace the placeholder domain.** `https://example.com` appears in
+1. **Replace the placeholder domain.** `https://cresenciof.vercel.app` appears in
    `index.html` (canonical, Open Graph, JSON-LD), `robots.txt` and
    `sitemap.xml`. Replace every occurrence:
 
