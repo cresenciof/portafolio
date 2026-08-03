@@ -193,8 +193,19 @@ an indexed domain hands straight to scrapers. And it quotes employer
 metrics, which do not belong in a public repository. Hosting it externally
 also means access can be revoked without a redeploy.
 
-To swap it, replace the Drive URL in the two `CV (PDF)` links in
-`index.html`.
+There is one CV per language, and each page links only its own: English at
+`/`, Spanish at `/es/`. The URLs are `cvUrl` in the `LOCALES` array in
+`build.js` — per-locale configuration rather than an i18n key, since a URL is
+not something a translator translates. Change it there and rebuild; the
+template references it as `{{cv_url}}` in both the hero and the contact row.
+
+Before swapping one in, check the Drive link is shared publicly. A recruiter
+who lands on "Request access" is worse off than one who finds no CV at all:
+
+```bash
+curl -s -L "https://drive.google.com/file/d/<id>/view" | grep -qi 'request access' \
+  && echo "NOT public" || echo "public"
+```
 
 ## Analytics
 

@@ -29,10 +29,21 @@ const PUBLISHED = '2026-08-02T00:00:00-05:00';
 const MODIFIED = '2026-08-02T00:00:00-05:00';
 const LASTMOD = '2026-08-02';
 
-/** `dir: ''` means the site root. `out` is relative to ROOT. */
+/* `dir: ''` means the site root.
+
+   cvUrl is per-locale configuration rather than an i18n key: a URL is not
+   something a translator translates, and every key in i18n/*.json should be.
+   The CV itself is hosted on Drive and deliberately not in this repo — see
+   "The CV lives outside this repo" in the README. */
 const LOCALES = [
-  { code: 'en', htmlLang: 'en', ogLocale: 'en_US', dir: '', urlPath: '/' },
-  { code: 'es', htmlLang: 'es', ogLocale: 'es_MX', dir: 'es', urlPath: '/es/' },
+  {
+    code: 'en', htmlLang: 'en', ogLocale: 'en_US', dir: '', urlPath: '/',
+    cvUrl: 'https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view',
+  },
+  {
+    code: 'es', htmlLang: 'es', ogLocale: 'es_MX', dir: 'es', urlPath: '/es/',
+    cvUrl: 'https://drive.google.com/file/d/1pZyZQe_aK1HRpTOpFvL-7KKG-dHvA7iZ/view',
+  },
 ];
 
 const DEFAULT_LOCALE = 'en'; // the x-default target
@@ -222,6 +233,7 @@ function main() {
       page_url: `${SITE}${locale.urlPath}`,
       og_locale: locale.ogLocale,
       og_locale_alternate: other.ogLocale,
+      cv_url: locale.cvUrl,
       hreflang_links: alternates,
       published_time: PUBLISHED,
       modified_time: MODIFIED,
