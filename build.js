@@ -67,6 +67,11 @@ const FEATURED = 2;
 const SIZES_FEATURED = '(min-width: 1120px) 570px, (min-width: 900px) 52vw, calc(100vw - 40px)';
 const SIZES_PERSONAL = '(min-width: 1120px) 485px, (min-width: 800px) 44vw, calc(100vw - 40px)';
 
+/* With three or more personal projects the list switches from two columns to three
+   (`.trio`), so no entry is left alone on a second row. */
+const TRIO_AT = 3;
+const SIZES_TRIO = '(min-width: 1000px) 330px, calc(100vw - 40px)';
+
 /* Fields of a project entry that must be identical in every locale. */
 const NEUTRAL_ITEM_FIELDS = ['year', 'shot', 'stack', 'links'];
 
@@ -295,8 +300,14 @@ function blocks(t, code) {
       .slice(FEATURED)
       .map((item, i) => caseEntry(t, item, i + FEATURED + 1, at('work', i + FEATURED)))
       .join(''),
+    personal_class: t.personal.items.length >= TRIO_AT ? 'pair trio' : 'pair',
     personal_cases: t.personal.items
-      .map((item, i) => caseEntry(t, item, i + 1, at('personal', i), { shotFirst: true, sizes: SIZES_PERSONAL }))
+      .map((item, i) =>
+        caseEntry(t, item, i + 1, at('personal', i), {
+          shotFirst: true,
+          sizes: t.personal.items.length >= TRIO_AT ? SIZES_TRIO : SIZES_PERSONAL,
+        }),
+      )
       .join(''),
     experience_rows: t.experience.items
       .map((x) => `<li><span class="when">${x.when}</span><span class="co">${x.company}</span><span class="rl">${x.role}</span></li>`)
