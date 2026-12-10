@@ -6,620 +6,225 @@
   index.html and es/index.html. Editing those directly is silently undone by
   the next build.
 
-  Placeholders are {{name}} for per-locale values and {{t.key}} for text from
-  the locale JSON. Values are inserted raw, not escaped: several strings carry
-  intentional markup (<em>, <b>, <a>). The locale files are authored content
-  in this repo, not user input.
+  Placeholders:
+    {{t.section.key}}         text from i18n/<locale>.json (dotted path; a
+                              number indexes a list, e.g. t.about.paragraphs.0)
+    {{t.section.key | attr}}  the same text, escaped for use inside an
+                              attribute value
+    {{name}}                  per-locale values and the repeated blocks that
+                              build.js renders from the JSON lists (stats,
+                              project entries, experience rows, skill groups)
 
-  Brand and product names that read the same in both languages (Spot2Nite,
-  FleetSync, React, ...) stay literal here rather than becoming keys, so every
-  key in the JSON is something a translator actually has to translate.
+  Text is inserted raw unless piped through `attr`: several strings carry
+  intentional markup (<em>, <b>, <span>). The locale files are authored
+  content in this repo, not user input.
 
   Asset paths are root-absolute (/assets/...). Relative paths would resolve
   against /es/ on the Spanish page and 404.
 -->
 <html lang="{{html_lang}}">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{t.meta_title}}</title>
-    <meta name="description" content="{{t.meta_description}}" />
-    <meta name="author" content="Cresencio Vázquez Flores" />
-    <meta name="robots" content="index, follow" />
-    <!-- One per scheme so the browser chrome is right without JavaScript.
-     theme.js rewrites both from the live --bg once it runs, so an explicit
-     choice beats the system preference. -->
-    <meta
-      name="theme-color"
-      content="#f5f4f0"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#16150f"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{t.meta.title}}</title>
+    <meta name="description" content="{{t.meta.description | attr}}">
+    <meta name="author" content="Cresencio Vázquez Flores">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
 
-    <!-- These live under /assets/, like every other static file here. Pointing
-         them at the site root 404s: nothing is served from there except the
-         generated pages, robots.txt and sitemap.xml. -->
-    <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link rel="shortcut icon" href="/assets/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-    <meta
-      name="apple-mobile-web-app-title"
-      content="Cresencio Vázquez Flores"
-    />
-    <link rel="manifest" href="/assets/site.webmanifest" />
-
-    <!-- Theme resolution. Blocking and before the stylesheets on purpose: it has
-     to set data-theme before the first paint or the page flashes the wrong
-     palette. This is the one place worth blocking the parser for.
-
-     The two hex values repeat tokens.css because this runs before any CSS
-     exists to read. theme.js re-syncs the meta from the computed --bg, so a
-     token change self-heals; only the very first paint uses the literal. -->
+    <!-- Theme resolution, blocking and before any stylesheet so the first paint is never the wrong
+         palette: a stored choice wins, otherwise the system preference. main.js adds the control. -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = stored === "light" || stored === "dark" ? stored : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           document.documentElement.setAttribute("data-theme", theme);
           var metas = document.querySelectorAll('meta[name="theme-color"]');
-          for (var i = 0; i < metas.length; i++) {
-            metas[i].setAttribute(
-              "content",
-              theme === "dark" ? "#16150f" : "#f5f4f0",
-            );
-          }
+          for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", theme === "dark" ? "#16150f" : "#f5f4f0");
         } catch (err) {
-          /* Storage blocked or matchMedia missing: fall through to the CSS media
-       query, which already handles the system preference. */
+          /* Storage blocked: the CSS media query still follows the system preference. */
         }
       })();
     </script>
 
-    <!-- DEPLOYMENT: the canonical domain lives in build.js as SITE. Change it
-     there and rebuild; robots.txt and sitemap.xml must be updated by hand. -->
-    <link rel="canonical" href="{{page_url}}" />
-
-    <!-- Every localized page lists every version of itself, including itself.
-     Identical on both pages by design — that is what Google expects. -->
+    <link rel="canonical" href="{{page_url}}">
     {{hreflang_links}}
 
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content="{{t.meta_title}}" />
-    <meta property="og:description" content="{{t.og_description}}" />
-    <meta property="og:url" content="{{page_url}}" />
-    <meta property="og:locale" content="{{og_locale}}" />
-    <meta property="og:locale:alternate" content="{{og_locale_alternate}}" />
-    <meta property="profile:first_name" content="Cresencio" />
-    <meta property="profile:last_name" content="Vázquez Flores" />
-    <!-- Social scrapers look for a publication date. og:type is profile, which
-     has no date property of its own, so these carry it. -->
-    <meta property="article:published_time" content="{{published_time}}" />
-    <meta property="article:modified_time" content="{{modified_time}}" />
-    <meta property="og:image" content="{{site}}/assets/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="{{t.og_image_alt}}" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+    <link rel="shortcut icon" href="/assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Cresencio Vázquez Flores">
+    <link rel="manifest" href="/assets/site.webmanifest">
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{t.meta_title}}" />
-    <meta name="twitter:description" content="{{t.og_description}}" />
-    <meta name="twitter:image" content="{{site}}/assets/og-image.png" />
-
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Cresencio Vázquez Flores">
+    <meta property="og:title" content="{{t.meta.title | attr}}">
+    <meta property="og:description" content="{{t.meta.og_description | attr}}">
+    <meta property="og:url" content="{{page_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:locale:alternate" content="{{og_locale_alternate}}">
+    <meta property="og:image" content="{{og_image_url}}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{t.meta.og_image_alt | attr}}">
+    <meta property="profile:first_name" content="Cresencio">
+    <meta property="profile:last_name" content="Vázquez Flores">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{t.meta.title | attr}}">
+    <meta name="twitter:description" content="{{t.meta.og_description | attr}}">
+    <meta name="twitter:image" content="{{og_image_url}}">
+    <meta name="twitter:image:alt" content="{{t.meta.og_image_alt | attr}}">
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "url": "{{page_url}}",
-        "inLanguage": "{{html_lang}}",
-        "dateCreated": "{{published_time}}",
-        "dateModified": "{{modified_time}}",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "Cresencio Vázquez Flores",
-          "givenName": "Cresencio",
-          "familyName": "Vázquez Flores",
-          "jobTitle": "{{t.job_title}}",
-          "email": "mailto:cresenciofl@icloud.com",
-          "url": "{{page_url}}",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Cancún",
-            "addressCountry": "MX"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/cresenciof/",
-            "https://github.com/cresenciof"
-          ],
-          "knowsAbout": [
-            "React",
-            "Next.js",
-            "React Native",
-            "TypeScript",
-            "Node.js",
-            "Elixir",
-            "Phoenix",
-            "GraphQL",
-            "PostgreSQL",
-            "AWS"
-          ]
-        }
-      }
+{{json_ld}}
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/css/tokens.css" />
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/layout.css" />
-    <link rel="stylesheet" href="/assets/css/components.css" />
-    <!-- Marks scripting as available before first paint, so the reveal effect can
-     hide content without a flash of it appearing first.
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="/assets/css/site.css">
 
-     Two guards stop that from ever stranding the page blank. The class is not
-     set at all where IntersectionObserver is missing, and if reveal.js never
-     runs — 404, parse error, blocking extension — the load handler drops the
-     class and the page paints in full. Setting the class unconditionally, as
-     this did before, meant any failure in reveal.js left every section at
-     opacity 0 permanently. -->
+    <!-- Marks scripting as available before first paint so reveals and the collapsed mobile menu
+         apply without a flash. If main.js never runs (404, parse error, blocked), the load handler
+         removes the class and the page falls back to its complete no-script layout. -->
     <script>
       (function () {
         var root = document.documentElement;
-        if (!("IntersectionObserver" in window)) return;
         root.classList.add("js");
         addEventListener("load", function () {
-          if (!root.hasAttribute("data-reveal-ready"))
-            root.classList.remove("js");
+          if (!root.hasAttribute("data-ready")) root.classList.remove("js");
         });
       })();
     </script>
+    <script src="/assets/js/main.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">{{t.skip_link}}</a>
+    <a class="skip" href="#main">{{t.ui.skip}}</a>
 
-    <nav aria-label="{{t.nav_label}}">
-      <div class="inner">
-        <span class="nm">Cresencio Vázquez Flores</span>
-        <div class="lk">
-          <a href="#work">{{t.nav_work}}</a>
-          <a href="#personal">{{t.nav_personal}}</a>
-          <a href="#about">{{t.nav_about}}</a>
-          <a href="#experience">{{t.nav_experience}}</a>
-          <a href="#contact" class="mail">{{t.nav_contact}}</a>
+    <nav class="nav" aria-label="{{t.ui.nav_label}}">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top">Cresencio Vázquez Flores</a>
+        <div class="nav-links" id="nav-links">
+          <a href="#about">{{t.nav.about}}</a>
+          <a href="#work">{{t.nav.work}}</a>
+          <a href="#personal">{{t.nav.personal}}</a>
+          <a href="#experience">{{t.nav.experience}}</a>
+          <a href="#skills">{{t.nav.skills}}</a>
+          <a href="#contact">{{t.nav.contact}}</a>
         </div>
-        <!-- Sibling of .lk, not a child: .lk hides its links under 600px and a
-         language switcher that vanishes on mobile is no switcher at all.
-         No navigator.language redirect — the reader chooses. -->
-        <div class="lang" role="group" aria-label="{{t.nav_lang_label}}">
-          <a href="/" hreflang="en" lang="en" {{en_current}}>EN</a>
+        <div class="lang" role="group" aria-label="{{t.ui.lang_label}}">
+          <a href="/" hreflang="en" lang="en"{{en_current}}>EN</a>
           <span class="sep" aria-hidden="true">|</span>
-          <a href="/es/" hreflang="es" lang="es" {{es_current}}>ES</a>
+          <a href="/es/" hreflang="es" lang="es"{{es_current}}>ES</a>
         </div>
-        <!-- aria-pressed and aria-label are both set by theme.js before the
-         button is revealed, so the markup here is only a starting point.
-         Note the pairing is intentionally redundant: the label names the
-         action, aria-pressed reports the state. -->
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-pressed="false"
-          aria-label="{{t.theme_to_dark}}"
-          data-label-dark="{{t.theme_to_dark}}"
-          data-label-light="{{t.theme_to_light}}"
-        >
-          <svg
-            class="i-moon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg
-            class="i-sun"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-            />
-          </svg>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="{{t.ui.theme_dark}}" data-label-dark="{{t.ui.theme_dark}}" data-label-light="{{t.ui.theme_light}}">
+          <span class="box">
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="{{t.ui.menu_open}}" data-label-open="{{t.ui.menu_open}}" data-label-close="{{t.ui.menu_close}}">
+          <span class="box"><span class="bars" aria-hidden="true"></span></span>
         </button>
       </div>
     </nav>
 
     <main id="main">
-      <header>
+      <header class="hero" id="top">
         <div class="wrap">
-          <div class="avail reveal">
-            <span class="dot"></span> {{t.hero_avail}}
+          <p class="avail enter" style="--i:0"><span class="dot" aria-hidden="true"></span>{{t.hero.availability}}</p>
+          <h1 class="enter" style="--i:1">{{t.hero.title}}</h1>
+          <div class="hero-row">
+            <p class="lead enter" style="--i:2">{{t.hero.lead}}</p>
+            <div class="cta enter" style="--i:3">
+              <a class="btn primary" href="mailto:{{email}}">{{email}}</a>
+              <a class="btn" href="{{linkedin_url}}" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr" aria-hidden="true">↗</span><span class="vh">{{t.ui.new_tab}}</span></a>
+              <a class="btn" href="{{cv_url}}" target="_blank" rel="noopener noreferrer">{{t.hero.cv}} <span class="arr" aria-hidden="true">↗</span><span class="vh">{{t.ui.new_tab}}</span></a>
+              <a class="tlink" href="#work"><span class="t">{{t.hero.cta_work}}</span> <span class="arr down" aria-hidden="true">↓</span></a>
+            </div>
           </div>
-          <h1 class="reveal">{{t.hero_title}}</h1>
-          <p class="reveal">{{t.hero_paragraph}}</p>
-          <div class="hero-links reveal">
-            <a href="#work">{{t.hero_cta_work}}</a>
-            <a href="mailto:cresenciofl@icloud.com">cresenciofl@icloud.com</a>
-            <a
-              href="https://www.linkedin.com/in/cresenciof/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-            >
-            <a
-              href="{{cv_url}}"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{t.link_cv}} <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-            >
-          </div>
-          <div class="stats reveal">
-            <div class="s"><b>8+</b><span>{{t.stat_years}}</span></div>
-            <div class="s"><b>~100×</b><span>{{t.stat_growth}}</span></div>
-            <div class="s"><b>35K+</b><span>{{t.stat_bookings}}</span></div>
-            <div class="s"><b>2</b><span>{{t.stat_products}}</span></div>
-          </div>
+          <dl class="stats enter" style="--i:4">
+            {{stats}}
+          </dl>
         </div>
       </header>
 
-      <section id="about">
-        <div class="wrap">
-          <h2 class="lead reveal">{{t.about_heading}}</h2>
+      <section class="sec" id="about" aria-labelledby="about-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="about-h"><span class="no" aria-hidden="true">01</span>{{t.about.heading}}</h2></div>
           <div class="prose reveal">
-            <p>{{t.about_p1}}</p>
-            <p>{{t.about_p2}}</p>
+            <p>{{t.about.paragraphs.0}}</p>
+            <p>{{t.about.paragraphs.1}}</p>
           </div>
         </div>
       </section>
 
-      <section id="work">
+      <section class="sec" id="work" aria-labelledby="work-h">
         <div class="wrap">
-          <h2 class="lead reveal">{{t.work_heading}}</h2>
-          <!-- A project gets a screenshot and a links row only when it has a
-         live, public destination. Entries for retired or internal work stay
-         text-only rather than linking somewhere that no longer exists.
-         Screenshots are 1200x750 WebP in assets/work/. -->
-          <div class="work reveal">
-            <article class="item">
-              <span class="yr">2021–26</span>
-              <div>
-                <h3>Spot2Nite</h3>
-                <div class="desc">{{t.work_spot2nite}}</div>
-                <img
-                  class="shot"
-                  src="/assets/work/spot2nite.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="{{t.alt_spot2nite}}"
-                />
-                <div class="stk chips">
-                  <span>React Native</span><span>Next.js</span
-                  ><span>Elixir/Phoenix</span><span>GraphQL</span
-                  ><span>Stripe</span><span>AWS</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://www.spot2nite.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_live}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                  <a
-                    href="https://apps.apple.com/us/app/spot2nite/id1498965066"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_appstore}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.spot2nite"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_googleplay}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2025–26</span>
-              <div>
-                <h3>FleetSync</h3>
-                <div class="desc">{{t.work_fleetsync}}</div>
-                <img
-                  class="shot"
-                  src="/assets/work/fleetsync.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="{{t.alt_fleetsync}}"
-                />
-                <div class="stk chips">
-                  <span>Next.js</span><span>Turborepo</span><span>Node.js</span
-                  ><span>Stripe</span><span>SendGrid</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://fleet-sync.co/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_live}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2020–21</span>
-              <div>
-                <h3>Reciprocal</h3>
-                <div class="desc">{{t.work_reciprocal}}</div>
-                <div class="stk chips">
-                  <span>React Native</span><span>React</span
-                  ><span>Node.js</span>
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2019–20</span>
-              <div>
-                <h3>{{t.work_drilling_title}}</h3>
-                <div class="desc">{{t.work_drilling}}</div>
-                <div class="stk chips">
-                  <span>Vue.js</span><span>Node/Express</span
-                  ><span>WebSockets</span><span>Three.js</span>
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2018–20</span>
-              <div>
-                <h3>Telweb &amp; Colegio Inglés</h3>
-                <div class="desc">{{t.work_telweb}}</div>
-                <div class="stk chips">
-                  <span>Next.js</span><span>NestJS</span><span>Laravel</span
-                  ><span>MikroTik RouterOS</span>
-                </div>
-              </div>
-            </article>
+          <div class="sec-head reveal"><h2 class="eyebrow" id="work-h"><span class="no" aria-hidden="true">02</span>{{t.work.heading}}</h2></div>
+          <ol class="cases">{{featured_cases}}
+          </ol>
+          <ol class="case-grid" start="3">{{more_cases}}
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" id="personal" aria-labelledby="personal-h">
+        <div class="wrap">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="personal-h"><span class="no" aria-hidden="true">03</span>{{t.personal.heading}}</h2></div>
+          <p class="intro reveal">{{t.personal.intro}}</p>
+          <ol class="pair">{{personal_cases}}
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" id="experience" aria-labelledby="experience-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="experience-h"><span class="no" aria-hidden="true">04</span>{{t.experience.heading}}</h2></div>
+          <ol class="xp reveal">
+            {{experience_rows}}
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" id="skills" aria-labelledby="skills-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="skills-h"><span class="no" aria-hidden="true">05</span>{{t.skills.heading}}</h2></div>
+          <div class="skills reveal">
+            {{skill_groups}}
+            <div class="skill wide"><h3>{{t.skills.education_heading}}</h3><p>{{t.skills.education}}</p></div>
           </div>
         </div>
       </section>
 
-      <section id="personal">
-        <div class="wrap">
-          <h2 class="lead reveal">{{t.personal_heading}}</h2>
-          <p class="intro reveal">{{t.personal_intro}}</p>
-          <div class="work reveal">
-            <article class="item">
-              <span class="yr">2026</span>
-              <div>
-                <h3>Echo Script</h3>
-                <div class="desc">{{t.personal_echo}}</div>
-                <img
-                  class="shot"
-                  src="/assets/work/echo-script.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="{{t.alt_echo}}"
-                />
-                <div class="stk chips">
-                  <span>Tauri</span><span>Rust</span><span>React</span
-                  ><span>TypeScript</span><span>Python</span><span>FastAPI</span
-                  ><span>MLX</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://github.com/cresenciof/echo-script"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_source}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                  <a
-                    href="https://github.com/cresenciof/echo-script/releases"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_releases}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2026</span>
-              <div>
-                <h3>QR Studio</h3>
-                <div class="desc">{{t.personal_qrstudio}}</div>
-                <img
-                  class="shot"
-                  src="/assets/work/qr-studio.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="{{t.alt_qrstudio}}"
-                />
-                <div class="stk chips">
-                  <span>Next.js</span><span>MongoDB</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://qrstudio.functionalforge.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{t.link_live}} <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-                  >
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience">
-        <div class="wrap">
-          <h2 class="lead reveal">{{t.experience_heading}}</h2>
-          <div class="xp reveal">
-            <div class="row">
-              <div class="when">{{t.xp1_when}}</div>
-              <div>
-                <div class="co">Spot2Nite Inc.</div>
-                <div class="rl">{{t.xp1_role}}</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">{{t.xp2_when}}</div>
-              <div>
-                <div class="co">Foxlabs Developers</div>
-                <div class="rl">{{t.xp2_role}}</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">{{t.xp3_when}}</div>
-              <div>
-                <div class="co">Pingala</div>
-                <div class="rl">{{t.xp3_role}}</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">{{t.xp4_when}}</div>
-              <div>
-                <div class="co">Broxia Intelligence</div>
-                <div class="rl">{{t.xp4_role}}</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">{{t.xp5_when}}</div>
-              <div>
-                <div class="co">Colegio Inglés · Telweb</div>
-                <div class="rl">{{t.xp5_role}}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills">
-        <div class="wrap">
-          <h2 class="lead reveal">{{t.skills_heading}}</h2>
+      <section class="sec contact" id="contact" aria-labelledby="contact-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="contact-h"><span class="no" aria-hidden="true">06</span>{{t.contact.heading}}</h2></div>
           <div class="reveal">
-            <div class="skillrow">
-              <div class="k">{{t.skills_frontend}}</div>
-              <div class="v chips">
-                <span>React</span><span>Next.js</span><span>React Native</span
-                ><span>TypeScript</span><span>Vue.js</span><span>Three.js</span>
-              </div>
+            <p class="statement">{{t.contact.statement.0}}<br>{{t.contact.statement.1}} <a href="mailto:{{email}}">{{email}}</a></p>
+            <p class="sub">{{t.contact.sub}}</p>
+            <div class="cta">
+              <button type="button" class="btn primary copy-btn" data-copy="{{email}}" data-done="{{t.contact.copied | attr}}" data-fail="{{t.contact.copy_failed | attr}}" hidden>{{t.contact.copy}}</button>
+              <a class="btn" href="{{linkedin_url}}" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr" aria-hidden="true">↗</span><span class="vh">{{t.ui.new_tab}}</span></a>
+              <a class="btn" href="{{github_url}}" target="_blank" rel="noopener noreferrer">GitHub <span class="arr" aria-hidden="true">↗</span><span class="vh">{{t.ui.new_tab}}</span></a>
+              <a class="btn" href="{{cv_url}}" target="_blank" rel="noopener noreferrer">{{t.hero.cv}} <span class="arr" aria-hidden="true">↗</span><span class="vh">{{t.ui.new_tab}}</span></a>
             </div>
-            <div class="skillrow">
-              <div class="k">{{t.skills_backend}}</div>
-              <div class="v chips">
-                <span>Node.js</span><span>Express</span><span>NestJS</span
-                ><span>Elixir/Phoenix</span><span>GraphQL</span><span>REST</span
-                ><span>Laravel</span>
-              </div>
-            </div>
-            <div class="skillrow">
-              <div class="k">{{t.skills_data}}</div>
-              <div class="v chips">
-                <span>PostgreSQL</span><span>MySQL</span><span>Mnesia</span
-                ><span>AWS</span><span>Vercel</span><span>CI/CD</span
-                ><span>OpenTelemetry</span>
-              </div>
-            </div>
-            <div class="skillrow">
-              <div class="k">{{t.skills_product}}</div>
-              <div class="v chips">
-                <span>Stripe</span><span>WebSockets</span><span>SSR</span
-                ><span>SEO</span><span>Testing</span><span>Security</span
-                ><span>{{t.skills_ai_chip}}</span>
-              </div>
-            </div>
-            <div class="skillrow">
-              <div class="k">{{t.skills_education}}</div>
-              <div class="v">{{t.skills_education_value}}</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="contact">
-        <div class="wrap reveal">
-          <h2 class="lead">{{t.contact_heading}}</h2>
-          <p class="statement">{{t.contact_statement}}</p>
-          <div class="sub">{{t.contact_sub}}</div>
-          <div class="row">
-            <a
-              href="https://www.linkedin.com/in/cresenciof/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-            >
-            <a
-              href="https://github.com/cresenciof"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-            >
-            <a
-              href="{{cv_url}}"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{t.link_cv}} <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">{{t.a11y_new_tab}}</span></a
-            >
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
+    <footer class="foot">
       <div class="wrap">
         <span>© <span id="year">2026</span> Cresencio Vázquez Flores</span>
-        <span>{{t.footer_location}}</span>
+        <span>{{t.footer.place}}</span>
       </div>
     </footer>
-
-    <script src="/assets/js/reveal.js"></script>
-    <script src="/assets/js/year.js"></script>
-    <script src="/assets/js/theme.js"></script>
 
     <!-- Vercel Web Analytics and Speed Insights. The inline shims queue any
      calls made before the deferred scripts finish loading. Both paths only

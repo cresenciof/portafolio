@@ -1,12 +1,11 @@
 User-agent: *
 Allow: /
 
-# Build-time source for the share image, not a page.
+# Build inputs and the share-image sources, not pages. .vercelignore keeps
+# them out of the deployment; these lines are the fallback if they are ever
+# served anyway, because Vercel otherwise serves the repository as-is and
+# index.template.html would be indexable with its {{placeholders}} showing.
 Disallow: /tools/
-
-# Build inputs. Vercel serves the repository as-is, so these are reachable
-# over HTTP even though they are not pages. index.template.html in particular
-# would otherwise be indexable with its {{placeholders}} showing.
 Disallow: /index.template.html
 Disallow: /build.js
 Disallow: /i18n/

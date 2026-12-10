@@ -1,0 +1,12 @@
+# Keeps build inputs and docs out of the deployment, so they are not reachable
+# over HTTP. Vercel runs no build for this project: the generated pages are
+# committed. Never list index.html, es/, 404.html, assets/, sitemap.xml,
+# robots.txt or the google*.html verification file here.
+#
+# If a Build Command (`node build.js`) is ever set in the Vercel project,
+# remove the first three entries: the build needs them.
+/build.js
+/index.template.html
+/i18n
+/tools
+/README.md

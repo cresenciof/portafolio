@@ -15,8 +15,8 @@ root-absolute (`/assets/...`) so that `/es/` resolves them correctly, and
 ## Structure
 
 ```
-index.template.html        SOURCE for both pages — edit this
-i18n/en.json               English copy
+index.template.html        SOURCE for both pages — edit this for structure
+i18n/en.json               English copy — edit this for words
 i18n/es.json               Spanish copy
 build.js                   renders the template per locale
 
@@ -24,45 +24,143 @@ index.html                 GENERATED — English, served at /
 es/index.html              GENERATED — Spanish, served at /es/
 sitemap.xml                GENERATED — both URLs with hreflang alternates
 
-assets/css/tokens.css      design tokens (color, type, layout scale)
-assets/css/base.css        reset, document defaults, a11y utilities
-assets/css/layout.css      structural chrome: skip link, nav, lang switcher, footer
-assets/css/components.css  hero, stats, work, experience, skills, contact
-assets/js/reveal.js        scroll reveal via IntersectionObserver
-assets/js/year.js          keeps the footer copyright year current
-assets/js/theme.js         light/dark toggle (theme itself resolves in <head>)
-assets/favicon.svg         CV monogram
-assets/og-image.png        1200x630 share card (generated, see below)
-tools/og-image.html        source for the share card
-robots.txt                 crawler directives
+404.html                   not-found page (hand-written, self-contained, noindex)
+robots.txt                 crawler directives (hand-written)
+vercel.json                response headers (security, asset caching)
+.vercelignore              keeps build inputs out of the deployment
+googleaed2730e7a21dda2.html   Google Search Console verification — do not touch
+
+assets/css/site.css        the whole stylesheet: tokens, base, components, motion, print
+assets/js/main.js          theme toggle, mobile menu, reveals, section marker, copy email, year
+assets/work/*.webp         project screenshots, 1200w plus an 800w variant each
+assets/og-image.png        1200x630 share card, English
+assets/og-image-es.png     1200x630 share card, Spanish
+assets/favicon.svg         CV monogram (plus the PNG/ICO set and the web manifest)
+
+tools/og-image.html        source for the English share card
+tools/og-image-es.html     source for the Spanish share card
+tools/og.mjs               renders a share-card source to PNG
 ```
 
 **`index.html`, `es/index.html` and `sitemap.xml` are build output.** Editing
 them works until the next `node build.js`, which silently discards the change.
-They carry a `GENERATED FILE` banner as a reminder. Edit
-`index.template.html` for structure and `i18n/*.json` for words.
-
-Stylesheets are layered and loaded in that order: tokens feed base, base
-feeds layout and components. Add new rules to the narrowest layer that
-fits.
+They carry a `GENERATED` banner as a reminder. Edit `index.template.html` for
+structure and `i18n/*.json` for words.
 
 **Do not add a `public/` directory.** Vercel detects no framework here, so
 it falls back to looking for an output directory — and `public` is the
 name it checks first. If that directory exists, Vercel serves *only* its
 contents as the site root and `index.html` never ships. Keep static files
-under `assets/`. To override this explicitly instead, add a `vercel.json`
-with `{"outputDirectory": "."}`.
+under `assets/`. To override this explicitly instead, add
+`"outputDirectory": "."` to `vercel.json`.
+
+## How a page is put together
+
+Three places, each with one job:
+
+- **`index.template.html`** is the document: head, navigation, hero, the six
+  sections, footer, analytics. Change the structure here.
+- **`i18n/<locale>.json`** holds every word, grouped by section (`meta`,
+  `ui`, `nav`, `hero`, `about`, `work`, `personal`, `experience`, `skills`,
+  `contact`, `footer`).
+- **`build.js`** holds what is neither: per-locale configuration (`LOCALES`:
+  URL path, Open Graph locale, share image, CV link), contact constants
+  (`EMAIL`, `LINKEDIN`, `GITHUB`), the dates, the structured data, and the
+  markup of the *repeated* blocks — one stat, one project entry, one
+  experience row, one skill group. The template has a single placeholder per
+  list (`{{stats}}`, `{{featured_cases}}`, `{{more_cases}}`,
+  `{{personal_cases}}`, `{{experience_rows}}`, `{{skill_groups}}`); the
+  functions under "Repeated blocks" in `build.js` render the entries.
+
+Placeholders in the template:
+
+| Form | Meaning |
+|---|---|
+| `{{t.hero.lead}}` | text from the locale JSON, by dotted path |
+| `{{t.about.paragraphs.0}}` | a number indexes a list |
+| `{{t.meta.title \| attr}}` | the same text, escaped for an attribute value |
+| `{{page_url}}`, `{{cv_url}}`, `{{stats}}` … | values computed by `build.js` |
+
+Text is inserted **raw, not escaped**, unless piped through `attr`, because
+several strings carry intentional markup (`<em>`, `<b>`, `<span class="nb">`).
+The locale files are authored content in this repo; treat them as code, not
+as user input.
+
+### Changing words
+
+Edit the value in **both** `i18n/en.json` and `i18n/es.json`, then run
+`node build.js`.
+
+### Adding a project
+
+Add one object to `work.items` (or `personal.items`) in **both** locale files,
+at the same position:
+
+```json
+{
+  "year": "2026",
+  "name": "Project name",
+  "shot": "project-name",
+  "alt": "What the screenshot shows.",
+  "description": "One or two sentences.",
+  "role": "Your role",
+  "org": "Company",
+  "outcome": "The measurable result",
+  "stack": ["Next.js", "Stripe"],
+  "links": [
+    { "kind": "live", "url": "https://example.com/" },
+    { "label": "App Store", "url": "https://apps.apple.com/..." }
+  ]
+}
+```
+
+- `shot`, `alt`, `role`, `org`, `outcome` and `links` are optional; a row
+  that has no value is simply not rendered. `shot` and `alt` go together.
+- `shot` is a file name without extension. It needs two files:
+  `assets/work/<shot>.webp` (1200x750) and `assets/work/<shot>-800.webp`
+  (800x500). The build stops if either is missing.
+- A link is either `{ "kind": … }`, labelled per language from
+  `work.link_labels` (`live`, `source`, `releases`), or `{ "label": … }` for
+  a name that reads the same in every language.
+- `year`, `shot`, `stack` and `links` are not translated. They are repeated
+  in each file so an entry reads whole, and the build stops if the copies
+  differ.
+- The first two `work.items` get the wide featured layout (`FEATURED` in
+  `build.js`); the rest go to the grid.
+
+### Adding a new piece of text
+
+1. Add the key to **both** locale files.
+2. Reference it in `index.template.html` as `{{t.section.key}}`.
+3. Run `node build.js`.
+
+### What stops the build
+
+The build refuses to produce output when anything is off — a half-translated
+page should never be deployable:
+
+- a locale file that is not valid JSON;
+- a key, or a list entry, present in one locale but not the other;
+- an empty value;
+- a non-translated project field that differs between locales;
+- a placeholder with no matching value, an unknown filter, or `{{` left in
+  the output;
+- a screenshot or share image that does not exist;
+- structured data that does not parse;
+- the two dark palettes in `site.css` drifting apart (see Theming).
 
 ## Theming
 
-Light and dark, selected by `data-theme` on `<html>`. Light is the default;
-with no stored choice the site follows `prefers-color-scheme`.
+Light and dark, selected by `data-theme` on `<html>`. With no stored choice
+the site follows `prefers-color-scheme`, and keeps following live system
+changes until the reader uses the toggle.
 
-Everything theme-dependent lives in `tokens.css`. Components read tokens and
-never test the theme, so a new theme is one block in one file. If you find
-yourself writing a `[data-theme="dark"]` rule in `components.css`, add a
-token instead — that is how `--nav-bg`, `--ink-soft`, `--on-accent`,
-`--accent-glow` and `--shot-shadow` came to exist.
+Everything theme-dependent is a token in the "Tokens" block at the top of
+`assets/css/site.css`. Components read tokens and never test the theme, so a
+new theme is one block. If you find yourself writing a `[data-theme="dark"]`
+rule for a component, add a token instead — that is how `--nav-bg`,
+`--ink-soft`, `--on-accent`, `--accent-glow` and `--shot-shadow` came to
+exist.
 
 The dark palette mirrors the light one's **contrast ratios**, not its
 lightness: `--muted` is 7.25:1 in light and 7.34:1 in dark, `--dim` 6.62 and
@@ -70,20 +168,21 @@ lightness: `--muted` is 7.25:1 in light and 7.34:1 in dark, `--dim` 6.62 and
 
 Three things that are easy to break:
 
-- **The anti-FOUC script must stay inline, blocking, and in `<head>`.**
-  It sets `data-theme` before the first paint. Move it, defer it, or make it
-  external and the page flashes the wrong palette on every load.
-- **The two dark blocks in `tokens.css` must stay identical.** One serves
+- **The theme script must stay inline, blocking, and in `<head>`, before the
+  stylesheet.** It sets `data-theme` before the first paint. Move it, defer
+  it, or make it external and the page flashes the wrong palette on every
+  load.
+- **The two dark blocks in `site.css` must stay identical.** One serves
   `[data-theme="dark"]`, the other the no-JS media query. `build.js` fails
   the build if they drift, because nothing else would ever catch it.
-- **The reduced-motion override needs its repeated selector.** The universal
-  `*` rule is specificity (0,0,0) and cannot beat `.theme-transition *` at
-  (0,1,0) — `!important` on both means specificity decides. Verified: with
-  only the universal rule the toggle still animated at 0.28s.
+- **The reduced-motion override needs its repeated `.theme-transition`
+  selector.** The universal `*` rule is specificity (0,0,0) and cannot beat
+  `.theme-transition *` at (0,1,0) — `!important` on both means specificity
+  decides.
 
-`theme.js` only adds the button. Without it the page still renders in the
-right theme and still follows the system; the toggle stays hidden (same
-reasoning as the reveal guard — a control that cannot work is not shown).
+`main.js` only adds the button. Without it the page still renders in the
+right theme and still follows the system; the toggle stays hidden (a control
+that cannot work is not shown).
 
 ## Internationalization
 
@@ -98,34 +197,18 @@ for, hides one language from the index, and traps anyone whose browser
 language does not match what they want to read. The switcher in the nav is
 the only way the language changes.
 
-### Adding or changing copy
-
-1. Add the key to **both** `i18n/en.json` and `i18n/es.json`.
-2. Reference it in `index.template.html` as `{{t.your_key}}`.
-3. Run `node build.js`.
-
-The build refuses to produce output when anything is off — a key present in
-one locale but not the other, an empty value, a placeholder with no matching
-value, or a substitution that breaks the JSON-LD block. A half-translated
-page should never be deployable.
-
-Values are inserted **raw, not escaped**, because several strings carry
-intentional markup (`<em>`, `<b>`, the contact `<a>`). The locale files are
-authored content in this repo; treat them as code, not as user input.
-
-Brand and product names that read identically in both languages — Spot2Nite,
-FleetSync, React, Stripe — stay literal in the template instead of becoming
-keys, so every key in the JSON is something a translator must actually
-translate.
-
 ### Adding a third locale
 
-Add `i18n/<code>.json` with the full key set, then one entry to `LOCALES` in
-`build.js`. The hreflang block, `og:locale:alternate` and the sitemap all
-derive from that array. The nav switcher is the one place still written by
-hand in the template.
+Add `i18n/<code>.json` with the full structure, then one entry to `LOCALES`
+in `build.js`. The hreflang block and the sitemap derive from that array.
+Two places are still written for two languages: the nav switcher in the
+template, and `og:locale:alternate`.
 
-## Before deploying
+## Deploying
+
+Vercel serves this repository as static files, with no build step: **the
+generated files are committed.** Run `node build.js` and commit its output
+together with the change that caused it.
 
 1. **Keep the canonical domain in sync.** It lives in `build.js` as `SITE`
    and flows into both pages and the sitemap. `robots.txt` is not generated,
@@ -138,31 +221,55 @@ hand in the template.
    node build.js
    ```
 
-2. **Bump `LASTMOD`** in `build.js` when content changes, then rebuild.
-   `PUBLISHED` and `MODIFIED` live beside it. They are constants rather than
-   `new Date()` so that a rebuild with no edits produces a byte-identical
-   result and an empty diff.
+2. **Bump `MODIFIED` and `LASTMOD`** in `build.js` when content changes,
+   then rebuild. `PUBLISHED` lives beside them. They are constants rather
+   than `new Date()` so that a rebuild with no edits produces a
+   byte-identical result and an empty diff.
 
-3. **Commit the generated files.** Vercel then needs no build command and no
-   `vercel.json`: it deploys the repo as-is and `/es/` resolves to
-   `es/index.html`. This is the recommended setup — it keeps the deploy path
-   identical to what it has always been.
+3. **`vercel.json` only sets response headers**: four security headers on
+   every response and a one-day cache on images, icons and the manifest. It
+   deliberately leaves two options alone:
+   - no `cleanUrls` — it would redirect
+     `/googleaed2730e7a21dda2.html` to an extensionless URL, and Search
+     Console expects the verification file at its exact path;
+   - no `trailingSlash` — `/es` and `/es/` both keep answering, as they
+     always have. The canonical and hreflang tags name `/es/`.
 
-   To build on Vercel instead, set Build Command `node build.js` and Output
-   Directory `.`. Do **not** leave the output directory blank: with no
-   framework detected Vercel looks for `public/`, and if it ever finds one it
-   serves only that. See the warning below.
+   There is no `X-Robots-Tag` header. Indexing is controlled by the
+   `robots` meta tag of each page (`index, follow`; `404.html` is
+   `noindex`).
 
-## Regenerating the share image
+4. **`.vercelignore` keeps the build inputs out of the deployment**
+   (`build.js`, `index.template.html`, `i18n/`, `tools/`, `README.md`), so
+   they are not reachable over HTTP. `robots.txt` still disallows them as a
+   fallback. This only works because Vercel does not build: if you ever set
+   Build Command `node build.js` (with Output Directory `.` — never blank,
+   see the `public/` warning above), remove `build.js`,
+   `index.template.html` and `i18n` from `.vercelignore` first.
 
-`assets/og-image.png` is rendered from `tools/og-image.html`, which reuses
-the site tokens so the card and the page share one design. It is built with
-headless Chrome rather than an SVG because the three webfonts are loaded
-from Google Fonts at render time — an SVG would fall back to whatever is
-installed locally and stop matching the site.
+5. **`404.html`** at the root is what Vercel serves for unknown paths. It is
+   a single self-contained file with its own inline styles, in both
+   languages, and is not produced by the build.
 
-Render at 2x and downscale, which gives noticeably cleaner text than
-rendering at 1x:
+## Regenerating the share images
+
+Each language has its own card, rendered from an HTML source that reuses the
+site tokens so the card and the page share one design. They are built with
+headless Chrome rather than an SVG because the webfonts are loaded from
+Google Fonts at render time — an SVG would fall back to whatever is installed
+locally and stop matching the site.
+
+```bash
+node tools/og.mjs tools/og-image-es.html assets/og-image-es.png
+```
+
+`tools/og.mjs` has no dependencies. It needs Node 22+ and Google Chrome (set
+`CHROME=/path/to/chrome` when it is not in the default macOS location), waits
+for the fonts, and stops if none loaded. It renders at 1x, which is how
+`assets/og-image-es.png` was produced.
+
+`assets/og-image.png` (English) was rendered at 2x and downscaled, which
+gives slightly cleaner text. To reproduce it exactly:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -178,7 +285,7 @@ magick /tmp/og-2x.png -resize 1200x630 -strip -quality 92 assets/og-image.png
 `--virtual-time-budget` matters: without it Chrome may screenshot before the
 webfonts finish loading, silently producing a card in fallback typefaces.
 
-After changing the image, re-scrape the URL in the
+After changing an image, re-scrape the URL in the
 [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) — social
 platforms cache share cards aggressively.
 
@@ -209,8 +316,8 @@ curl -s -L "https://drive.google.com/file/d/<id>/view" | grep -qi 'request acces
 
 ## Analytics
 
-Vercel Web Analytics and Speed Insights are loaded from `index.html` as two
-deferred scripts. No npm package and no build step: the dashboard also
+Vercel Web Analytics and Speed Insights are loaded at the end of the template
+as two deferred scripts. No npm package and no build step: the dashboard also
 offers an `@vercel/analytics` + `inject()` flow, but that assumes a bundler
 this project does not have.
 
@@ -231,31 +338,40 @@ Two things to know:
 
 The page targets WCAG 2.2 AA. Decisions worth preserving when editing:
 
-- Text tiers against `--bg` are `--ink` 15.9:1, `--muted` 7.3:1 and `--dim`
+- Text tiers against `--bg` are `--ink` 16.1:1, `--muted` 7.3:1 and `--dim`
   6.6:1. They deliberately sit well above the 4.5:1 AA floor rather than on
   it — `--dim` carries the 11px chips. Verify any new color pair before
   using it for text.
 - **Content must never depend on JavaScript to be readable.** Three guards
   enforce this, and all three have to stay:
-  1. The inline `<head>` script adds the `js` class only when
-     `IntersectionObserver` exists.
-  2. It also removes that class on `window.load` unless `reveal.js` set
-     `data-reveal-ready`, so a 404 or parse error un-hides the page.
+  1. The second inline `<head>` script adds the `js` class, which is what
+     hides `.reveal` blocks and collapses the mobile menu.
+  2. The same script removes that class on `window.load` unless `main.js`
+     set `data-ready`, so a 404 or parse error restores the complete
+     no-script layout: everything visible, nav links in the page, no
+     toggle or menu button.
   3. The `prefers-reduced-motion` block forces `.reveal` opaque with
      `!important`, since reduced motion must not wait on the observer.
-
-  Setting the `js` class unconditionally — as this once did — means any
-  failure in `reveal.js` leaves every section at `opacity: 0` forever.
-- `reveal.js` uses `threshold: 0`, not a ratio. The work and personal lists
-  are taller than the viewport, so their intersection ratio rises slowly: at
-  `0.12` the 1923px work block only fired 231px in, and its top read as
-  blank while scrolling into it.
-- Project entries are `<article>`, not links, because they have no
-  destination. Promote one to `<a class="item" href="…">` only when a real
-  URL exists — the linked styling is already in `components.css`.
+     Without `IntersectionObserver`, `main.js` adds `no-reveal` for the same
+     effect.
+- The reveal observer uses `threshold: 0`, not a ratio. The work lists are
+  taller than the viewport, so their intersection ratio rises slowly and a
+  ratio threshold leaves the top of a block blank while scrolling into it.
+- **Keyboard order equals visual order.** On small screens `main.js` moves
+  the nav links to the end of the bar, right after the menu button that
+  opens them. The menu is a real button with `aria-expanded`; Escape closes
+  it and returns focus.
+- Interactive targets are at least 44px. Keep that when adding controls.
+- Project entries are `<article>`, not links, because the entry itself has
+  no destination; its links live in the "Links" row.
 - Every interactive element needs a visible focus state. The global
   `:focus-visible` rule covers this; do not override it with
   `outline: none`.
-- The footer year ships as static markup that `year.js` overwrites. Keep
-  the static value in `index.html` — it is the no-script fallback, not
+- The copy-email button ships `hidden` and `main.js` reveals it only when
+  the Clipboard API exists. The result is announced through the
+  `role="status"` line below it.
+- The footer year ships as static markup that `main.js` overwrites. Keep
+  the static value in the template — it is the no-script fallback, not
   dead code.
+- `site.css` ends with a print stylesheet that turns the page into a clean
+  one-document résumé.

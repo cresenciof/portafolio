@@ -1,74 +1,314 @@
 {
-  "meta_title": "Cresencio Vázquez Flores — Senior Full-Stack Software Engineer",
-  "meta_description": "Senior full-stack software engineer with 8+ years building web and mobile products end to end — React, Next.js, React Native, Node.js and Elixir. Remote.",
-  "og_description": "8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles.",
-  "og_image_alt": "Cresencio Vázquez Flores — senior full-stack software engineer. 8+ years building web and mobile products end to end. Available for senior roles, remote.",
-  "job_title": "Senior Full-Stack Software Engineer",
-
-  "skip_link": "Skip to content",
-  "nav_label": "Main",
-  "nav_lang_label": "Language",
-  "nav_work": "Work",
-  "nav_personal": "Personal",
-  "nav_about": "About",
-  "nav_experience": "Experience",
-  "nav_contact": "Contact",
-  "theme_to_dark": "Switch to dark theme",
-  "theme_to_light": "Switch to light theme",
-  "a11y_new_tab": "(opens in a new tab)",
-  "hero_avail": "Available for senior full-stack roles · Remote",
-  "hero_title": "Senior full-stack engineer<br>building web &amp; mobile products <em>end to end.</em>",
-  "hero_paragraph": "8+ years shipping production software — from consumer marketplaces and mobile apps to <b>billing systems</b> and internal platforms. Core engineer behind <b>Spot2Nite</b> &amp; <b>FleetSync</b>.",
-  "hero_cta_work": "Selected work",
-  "stat_years": "years shipping",
-  "stat_growth": "web channel growth",
-  "stat_bookings": "bookings powered",
-  "stat_products": "products end-to-end",
-  "about_heading": "About",
-  "about_p1": "I own features from problem definition and UX through architecture, implementation and deployment. From 2021 to 2026 I was a core engineer at Spot2Nite, working across <b>React &amp; Next.js</b> on the front end and <b>Node.js &amp; Elixir/Phoenix</b> on the back.",
-  "about_p2": "What I enjoy most is the hard, end-to-end problem — native modules and geofencing, billing engines, real-time systems, the \"simple-looking but deep\" ones. Over the past year I've made <b>AI-assisted development (Claude Code)</b> part of my daily workflow. I care about security, performance and maintainability, and I've thrived in async remote teams for years.",
-  "work_heading": "Selected work",
-  "work_spot2nite": "Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.",
-  "work_fleetsync": "Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.",
-  "work_reciprocal": "A reservations platform for golf clubs — a React Native app for tee-time booking and a companion web app for location-based club search.",
-  "work_drilling_title": "Drilling Simulation Platform",
-  "work_drilling": "Real-time 3D platform rendering wells &amp; rigs, simulating wellbore deviations from geological data to anticipate maintenance.",
-  "work_telweb": "A CRM for 1,000+ ISP subscribers (MikroTik RouterOS), a school admin system + POS, and an Altan Redes MVNO telephony integration (to UAT).",
-  "personal_heading": "Personal projects",
-  "personal_intro": "Built outside of work, on my own time, and shipped. Both are publicly live — one open source and installable, the other running at its own domain — so nothing here needs to be taken on faith.",
-  "personal_echo": "Open-source macOS transcription app. Whisper runs fully offline on Apple Silicon through Apple's MLX; a Tauri/Rust shell spawns a Python sidecar and streams decoded segments live over local SSE. Distributed as a Homebrew cask.",
-  "personal_qrstudio": "Dynamic QR code platform: on-brand code design, geography-based routing, and per-scan analytics. Codes stay editable after printing, so the destination can change without reissuing the code.",
-  "link_live": "Live site",
-  "link_appstore": "App Store",
-  "link_googleplay": "Google Play",
-  "link_source": "Source",
-  "link_releases": "Releases",
-  "link_cv": "CV (PDF)",
-  "alt_spot2nite": "Spot2Nite search results: campground listings with photos and nightly prices beside a map of the United States dense with priced pins.",
-  "alt_fleetsync": "Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar.",
-  "alt_echo": "Echo Script transcribing an audio file, with timestamped transcript lines appearing beside a job list and progress bar.",
-  "alt_qrstudio": "QR Studio landing page with a live preview panel rendering a generated dynamic QR code.",
-  "experience_heading": "Experience",
-  "xp1_when": "2021 — Aug 2026",
-  "xp1_role": "Senior Full-Stack Software Engineer (2023–), Software Engineer (2021–23) · Remote",
-  "xp2_when": "2020 — Present",
-  "xp2_role": "Co-founder / Lead Software Engineer",
-  "xp3_when": "2020 — 2021",
-  "xp3_role": "Software Development Consultant — Reciprocal",
-  "xp4_when": "2019 — 2020",
-  "xp4_role": "Software Development Consultant — 3D drilling simulation",
-  "xp5_when": "2018 — 2020",
-  "xp5_role": "Web Programmer — ISP CRM, POS, MVNO",
-  "skills_heading": "Skills",
-  "skills_frontend": "Frontend",
-  "skills_backend": "Backend",
-  "skills_data": "Data &amp; Cloud",
-  "skills_product": "Product",
-  "skills_ai_chip": "AI-assisted dev (Claude Code)",
-  "skills_education": "Education",
-  "skills_education_value": "B.Eng. Computer Systems (ITSR, 2017) · English B2 (EF SET, 2024)",
-  "contact_heading": "Contact",
-  "contact_statement": "Let's build something.<br>Say hi at <a href=\"mailto:cresenciofl@icloud.com\" class=\"big\">cresenciofl@icloud.com</a>",
-  "contact_sub": "Open to senior full-stack roles (remote). I reply fast.",
-  "footer_location": "Cancún, México · Remote"
+  "meta": {
+    "title": "Cresencio Vázquez Flores — Senior Full-Stack Software Engineer",
+    "description": "Senior full-stack software engineer with 8+ years building web and mobile products end to end — React, Next.js, React Native, Node.js and Elixir. Remote.",
+    "og_description": "8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles.",
+    "og_image_alt": "Cresencio Vázquez Flores — senior full-stack software engineer. 8+ years building web and mobile products end to end. Available for senior roles, remote.",
+    "job_title": "Senior Full-Stack Software Engineer"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "nav_label": "Main",
+    "lang_label": "Language",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "theme_dark": "Switch to dark theme",
+    "theme_light": "Switch to light theme",
+    "new_tab": "(opens in a new tab)"
+  },
+  "nav": {
+    "about": "About",
+    "work": "Work",
+    "personal": "Personal",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "hero": {
+    "availability": "Available for senior full-stack roles · Remote",
+    "title": "Senior <span class=\"nb\">full-stack</span> engineer <br>building web &amp; mobile products <em>end to end.</em>",
+    "lead": "8+ years shipping production software — from consumer marketplaces and mobile apps to <b>billing systems</b> and internal platforms. Core engineer behind <b>Spot2Nite</b> &amp; <b>FleetSync</b>.",
+    "cta_work": "Selected work",
+    "cv": "CV (PDF)",
+    "stats": [
+      {
+        "value": "8+",
+        "label": "years shipping"
+      },
+      {
+        "value": "~100×",
+        "label": "web channel growth"
+      },
+      {
+        "value": "35K+",
+        "label": "bookings powered"
+      },
+      {
+        "value": "2",
+        "label": "products end-to-end"
+      }
+    ]
+  },
+  "about": {
+    "heading": "About",
+    "paragraphs": [
+      "I own features from problem definition and UX through architecture, implementation and deployment. From 2021 to 2026 I was a core engineer at Spot2Nite, working across <b>React &amp; Next.js</b> on the front end and <b>Node.js &amp; Elixir/Phoenix</b> on the back.",
+      "What I enjoy most is the hard, end-to-end problem — native modules and geofencing, billing engines, real-time systems, the \"simple-looking but deep\" ones. Over the past year I've made <b>AI-assisted development (Claude Code)</b> part of my daily workflow. I care about security, performance and maintainability, and I've thrived in async remote teams for years."
+    ]
+  },
+  "work": {
+    "heading": "Selected work",
+    "labels": {
+      "role": "Role",
+      "stack": "Stack",
+      "outcome": "Outcome",
+      "links": "Links"
+    },
+    "link_labels": {
+      "live": "Live site",
+      "source": "Source",
+      "releases": "Releases"
+    },
+    "items": [
+      {
+        "year": "2021–26",
+        "name": "Spot2Nite",
+        "shot": "spot2nite",
+        "alt": "Spot2Nite search results: campground listings with photos and nightly prices beside a map of the United States dense with priced pins.",
+        "description": "Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.",
+        "role": "Senior Full-Stack Software Engineer (2023–), Software Engineer (2021–23) · Remote",
+        "org": "Spot2Nite Inc.",
+        "outcome": "Web booking flow → primary channel, ~100× yr 1",
+        "stack": [
+          "React Native",
+          "Next.js",
+          "Elixir/Phoenix",
+          "GraphQL",
+          "Stripe",
+          "AWS"
+        ],
+        "links": [
+          {
+            "kind": "live",
+            "url": "https://www.spot2nite.com/"
+          },
+          {
+            "label": "App Store",
+            "url": "https://apps.apple.com/us/app/spot2nite/id1498965066"
+          },
+          {
+            "label": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=com.spot2nite"
+          }
+        ]
+      },
+      {
+        "year": "2025–26",
+        "name": "FleetSync",
+        "shot": "fleetsync",
+        "alt": "Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar.",
+        "description": "Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.",
+        "role": "Core engineer",
+        "stack": [
+          "Next.js",
+          "Turborepo",
+          "Node.js",
+          "Stripe",
+          "SendGrid"
+        ],
+        "links": [
+          {
+            "kind": "live",
+            "url": "https://fleet-sync.co/"
+          }
+        ]
+      },
+      {
+        "year": "2020–21",
+        "name": "Reciprocal",
+        "description": "A reservations platform for golf clubs — a React Native app for tee-time booking and a companion web app for location-based club search.",
+        "role": "Software Development Consultant",
+        "org": "Pingala",
+        "stack": [
+          "React Native",
+          "React",
+          "Node.js"
+        ]
+      },
+      {
+        "year": "2019–20",
+        "name": "Drilling Simulation Platform",
+        "description": "Real-time 3D platform rendering wells &amp; rigs, simulating wellbore deviations from geological data to anticipate maintenance.",
+        "role": "Software Development Consultant",
+        "org": "Broxia Intelligence",
+        "stack": [
+          "Vue.js",
+          "Node/Express",
+          "WebSockets",
+          "Three.js"
+        ]
+      },
+      {
+        "year": "2018–20",
+        "name": "Telweb &amp; Colegio Inglés",
+        "description": "A CRM for 1,000+ ISP subscribers (MikroTik RouterOS), a school admin system + POS, and an Altan Redes MVNO telephony integration (to UAT).",
+        "role": "Web Programmer",
+        "org": "Colegio Inglés · Telweb",
+        "outcome": "CRM for 1,000+ ISP subscribers",
+        "stack": [
+          "Next.js",
+          "NestJS",
+          "Laravel",
+          "MikroTik RouterOS"
+        ]
+      }
+    ]
+  },
+  "personal": {
+    "heading": "Personal projects",
+    "intro": "Built outside of work, on my own time, and shipped. Both are publicly live — one open source and installable, the other running at its own domain — so nothing here needs to be taken on faith.",
+    "items": [
+      {
+        "year": "2026",
+        "name": "Echo Script",
+        "shot": "echo-script",
+        "alt": "Echo Script transcribing an audio file, with timestamped transcript lines appearing beside a job list and progress bar.",
+        "description": "Open-source macOS transcription app. Whisper runs fully offline on Apple Silicon through Apple's MLX; a Tauri/Rust shell spawns a Python sidecar and streams decoded segments live over local SSE. Distributed as a Homebrew cask.",
+        "stack": [
+          "Tauri",
+          "Rust",
+          "React",
+          "TypeScript",
+          "Python",
+          "FastAPI",
+          "MLX"
+        ],
+        "links": [
+          {
+            "kind": "source",
+            "url": "https://github.com/cresenciof/echo-script"
+          },
+          {
+            "kind": "releases",
+            "url": "https://github.com/cresenciof/echo-script/releases"
+          }
+        ]
+      },
+      {
+        "year": "2026",
+        "name": "QR Studio",
+        "shot": "qr-studio",
+        "alt": "QR Studio landing page with a live preview panel rendering a generated dynamic QR code.",
+        "description": "Dynamic QR code platform: on-brand code design, geography-based routing, and per-scan analytics. Codes stay editable after printing, so the destination can change without reissuing the code.",
+        "stack": [
+          "Next.js",
+          "MongoDB"
+        ],
+        "links": [
+          {
+            "kind": "live",
+            "url": "https://qrstudio.functionalforge.dev"
+          }
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Experience",
+    "items": [
+      {
+        "when": "2021 — Aug 2026",
+        "company": "Spot2Nite Inc.",
+        "role": "Senior Full-Stack Software Engineer (2023–), Software Engineer (2021–23) · Remote"
+      },
+      {
+        "when": "2020 — Present",
+        "company": "Foxlabs Developers",
+        "role": "Co-founder / Lead Software Engineer"
+      },
+      {
+        "when": "2020 — 2021",
+        "company": "Pingala",
+        "role": "Software Development Consultant — Reciprocal"
+      },
+      {
+        "when": "2019 — 2020",
+        "company": "Broxia Intelligence",
+        "role": "Software Development Consultant — 3D drilling simulation"
+      },
+      {
+        "when": "2018 — 2020",
+        "company": "Colegio Inglés · Telweb",
+        "role": "Web Programmer — ISP CRM, POS, MVNO"
+      }
+    ]
+  },
+  "skills": {
+    "heading": "Skills",
+    "groups": [
+      {
+        "name": "Frontend",
+        "items": [
+          "React",
+          "Next.js",
+          "React Native",
+          "TypeScript",
+          "Vue.js",
+          "Three.js"
+        ]
+      },
+      {
+        "name": "Backend",
+        "items": [
+          "Node.js",
+          "Express",
+          "NestJS",
+          "Elixir/Phoenix",
+          "GraphQL",
+          "REST",
+          "Laravel"
+        ]
+      },
+      {
+        "name": "Data &amp; Cloud",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "Mnesia",
+          "AWS",
+          "Vercel",
+          "CI/CD",
+          "OpenTelemetry"
+        ]
+      },
+      {
+        "name": "Product",
+        "items": [
+          "Stripe",
+          "WebSockets",
+          "SSR",
+          "SEO",
+          "Testing",
+          "Security",
+          "AI-assisted dev (Claude Code)"
+        ]
+      }
+    ],
+    "education_heading": "Education",
+    "education": "B.Eng. Computer Systems (ITSR, 2017) · English B2 (EF SET, 2024)"
+  },
+  "contact": {
+    "heading": "Contact",
+    "statement": [
+      "Let's build something.",
+      "Say hi at"
+    ],
+    "sub": "Open to senior full-stack roles (remote). I reply fast.",
+    "copy": "Copy email",
+    "copied": "Email address copied.",
+    "copy_failed": "Copy failed. Select the address above instead."
+  },
+  "footer": {
+    "place": "Cancún, México · Remote"
+  }
 }
