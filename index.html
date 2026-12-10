@@ -7,281 +7,229 @@
 -->
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cresencio Vázquez Flores — Senior Full-Stack Software Engineer</title>
-    <meta name="description" content="Senior full-stack software engineer with 8+ years building web and mobile products end to end — React, Next.js, React Native, Node.js and Elixir. Remote." />
-    <meta name="author" content="Cresencio Vázquez Flores" />
-    <meta name="robots" content="index, follow" />
-    <!-- One per scheme so the browser chrome is right without JavaScript.
-     theme.js rewrites both from the live --bg once it runs, so an explicit
-     choice beats the system preference. -->
-    <meta
-      name="theme-color"
-      content="#f5f4f0"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#16150f"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="description" content="Senior full-stack software engineer with 8+ years building web and mobile products end to end — React, Next.js, React Native, Node.js and Elixir. Remote.">
+    <meta name="author" content="Cresencio Vázquez Flores">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
 
-    <!-- These live under /assets/, like every other static file here. Pointing
-         them at the site root 404s: nothing is served from there except the
-         generated pages, robots.txt and sitemap.xml. -->
-    <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link rel="shortcut icon" href="/assets/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-    <meta
-      name="apple-mobile-web-app-title"
-      content="Cresencio Vázquez Flores"
-    />
-    <link rel="manifest" href="/assets/site.webmanifest" />
-
-    <!-- Theme resolution. Blocking and before the stylesheets on purpose: it has
-     to set data-theme before the first paint or the page flashes the wrong
-     palette. This is the one place worth blocking the parser for.
-
-     The two hex values repeat tokens.css because this runs before any CSS
-     exists to read. theme.js re-syncs the meta from the computed --bg, so a
-     token change self-heals; only the very first paint uses the literal. -->
+    <!-- Theme resolution, blocking and before any stylesheet so the first paint is never the wrong
+         palette: a stored choice wins, otherwise the system preference. main.js adds the control. -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = stored === "light" || stored === "dark" ? stored : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           document.documentElement.setAttribute("data-theme", theme);
           var metas = document.querySelectorAll('meta[name="theme-color"]');
-          for (var i = 0; i < metas.length; i++) {
-            metas[i].setAttribute(
-              "content",
-              theme === "dark" ? "#16150f" : "#f5f4f0",
-            );
-          }
+          for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", theme === "dark" ? "#16150f" : "#f5f4f0");
         } catch (err) {
-          /* Storage blocked or matchMedia missing: fall through to the CSS media
-       query, which already handles the system preference. */
+          /* Storage blocked: the CSS media query still follows the system preference. */
         }
       })();
     </script>
 
-    <!-- DEPLOYMENT: the canonical domain lives in build.js as SITE. Change it
-     there and rebuild; robots.txt and sitemap.xml must be updated by hand. -->
-    <link rel="canonical" href="https://cresenciof.vercel.app/" />
-
-    <!-- Every localized page lists every version of itself, including itself.
-     Identical on both pages by design — that is what Google expects. -->
+    <link rel="canonical" href="https://cresenciof.vercel.app/">
     <link rel="alternate" hreflang="en" href="https://cresenciof.vercel.app/">
-<link rel="alternate" hreflang="es" href="https://cresenciof.vercel.app/es/">
-<link rel="alternate" hreflang="x-default" href="https://cresenciof.vercel.app/">
+    <link rel="alternate" hreflang="es" href="https://cresenciof.vercel.app/es/">
+    <link rel="alternate" hreflang="x-default" href="https://cresenciof.vercel.app/">
 
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Cresencio Vázquez Flores — Senior Full-Stack Software Engineer" />
-    <meta property="og:description" content="8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles." />
-    <meta property="og:url" content="https://cresenciof.vercel.app/" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="es_MX" />
-    <meta property="profile:first_name" content="Cresencio" />
-    <meta property="profile:last_name" content="Vázquez Flores" />
-    <!-- Social scrapers look for a publication date. og:type is profile, which
-     has no date property of its own, so these carry it. -->
-    <meta property="article:published_time" content="2026-08-02T00:00:00-05:00" />
-    <meta property="article:modified_time" content="2026-08-02T00:00:00-05:00" />
-    <meta property="og:image" content="https://cresenciof.vercel.app/assets/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Cresencio Vázquez Flores — senior full-stack software engineer. 8+ years building web and mobile products end to end. Available for senior roles, remote." />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+    <link rel="shortcut icon" href="/assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Cresencio Vázquez Flores">
+    <link rel="manifest" href="/assets/site.webmanifest">
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cresencio Vázquez Flores — Senior Full-Stack Software Engineer" />
-    <meta name="twitter:description" content="8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles." />
-    <meta name="twitter:image" content="https://cresenciof.vercel.app/assets/og-image.png" />
-
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Cresencio Vázquez Flores">
+    <meta property="og:title" content="Cresencio Vázquez Flores — Senior Full-Stack Software Engineer">
+    <meta property="og:description" content="8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles.">
+    <meta property="og:url" content="https://cresenciof.vercel.app/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_MX">
+    <meta property="og:image" content="https://cresenciof.vercel.app/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cresencio Vázquez Flores — senior full-stack software engineer. 8+ years building web and mobile products end to end. Available for senior roles, remote.">
+    <meta property="profile:first_name" content="Cresencio">
+    <meta property="profile:last_name" content="Vázquez Flores">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cresencio Vázquez Flores — Senior Full-Stack Software Engineer">
+    <meta name="twitter:description" content="8+ years shipping web and mobile products end to end — consumer marketplaces, native mobile apps and Stripe billing systems. Available for remote roles.">
+    <meta name="twitter:image" content="https://cresenciof.vercel.app/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Cresencio Vázquez Flores — senior full-stack software engineer. 8+ years building web and mobile products end to end. Available for senior roles, remote.">
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "url": "https://cresenciof.vercel.app/",
-        "inLanguage": "en",
-        "dateCreated": "2026-08-02T00:00:00-05:00",
-        "dateModified": "2026-08-02T00:00:00-05:00",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "Cresencio Vázquez Flores",
-          "givenName": "Cresencio",
-          "familyName": "Vázquez Flores",
-          "jobTitle": "Senior Full-Stack Software Engineer",
-          "email": "mailto:cresenciofl@icloud.com",
-          "url": "https://cresenciof.vercel.app/",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Cancún",
-            "addressCountry": "MX"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/cresenciof/",
-            "https://github.com/cresenciof"
-          ],
-          "knowsAbout": [
-            "React",
-            "Next.js",
-            "React Native",
-            "TypeScript",
-            "Node.js",
-            "Elixir",
-            "Phoenix",
-            "GraphQL",
-            "PostgreSQL",
-            "AWS"
-          ]
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://cresenciof.vercel.app/#website",
+      "url": "https://cresenciof.vercel.app/",
+      "name": "Cresencio Vázquez Flores",
+      "inLanguage": [
+        "en",
+        "es"
+      ],
+      "publisher": {
+        "@id": "https://cresenciof.vercel.app/#person"
       }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://cresenciof.vercel.app/#profilepage",
+      "url": "https://cresenciof.vercel.app/",
+      "name": "Cresencio Vázquez Flores — Senior Full-Stack Software Engineer",
+      "description": "Senior full-stack software engineer with 8+ years building web and mobile products end to end — React, Next.js, React Native, Node.js and Elixir. Remote.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://cresenciof.vercel.app/#website"
+      },
+      "dateCreated": "2026-08-02T00:00:00-05:00",
+      "dateModified": "2026-12-10T00:00:00-05:00",
+      "mainEntity": {
+        "@id": "https://cresenciof.vercel.app/#person"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://cresenciof.vercel.app/#primaryimage"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://cresenciof.vercel.app/#primaryimage",
+      "url": "https://cresenciof.vercel.app/assets/og-image.png",
+      "contentUrl": "https://cresenciof.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "Cresencio Vázquez Flores — senior full-stack software engineer. 8+ years building web and mobile products end to end. Available for senior roles, remote.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://cresenciof.vercel.app/#person",
+      "name": "Cresencio Vázquez Flores",
+      "givenName": "Cresencio",
+      "familyName": "Vázquez Flores",
+      "jobTitle": "Senior Full-Stack Software Engineer",
+      "description": "Senior full-stack software engineer with 8+ years building web and mobile products end to end — React, Next.js, React Native, Node.js and Elixir. Remote.",
+      "email": "mailto:cresenciofl@icloud.com",
+      "url": "https://cresenciof.vercel.app/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cancún",
+        "addressCountry": "MX"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/cresenciof/",
+        "https://github.com/cresenciof"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Foxlabs Developers"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "ITSR"
+      },
+      "knowsAbout": [
+        "React",
+        "Next.js",
+        "React Native",
+        "TypeScript",
+        "Node.js",
+        "Elixir",
+        "Phoenix",
+        "GraphQL",
+        "PostgreSQL",
+        "AWS"
+      ]
+    }
+  ]
+}
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/css/tokens.css" />
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/layout.css" />
-    <link rel="stylesheet" href="/assets/css/components.css" />
-    <!-- Marks scripting as available before first paint, so the reveal effect can
-     hide content without a flash of it appearing first.
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="/assets/css/site.css">
 
-     Two guards stop that from ever stranding the page blank. The class is not
-     set at all where IntersectionObserver is missing, and if reveal.js never
-     runs — 404, parse error, blocking extension — the load handler drops the
-     class and the page paints in full. Setting the class unconditionally, as
-     this did before, meant any failure in reveal.js left every section at
-     opacity 0 permanently. -->
+    <!-- Marks scripting as available before first paint so reveals and the collapsed mobile menu
+         apply without a flash. If main.js never runs (404, parse error, blocked), the load handler
+         removes the class and the page falls back to its complete no-script layout. -->
     <script>
       (function () {
         var root = document.documentElement;
-        if (!("IntersectionObserver" in window)) return;
         root.classList.add("js");
         addEventListener("load", function () {
-          if (!root.hasAttribute("data-reveal-ready"))
-            root.classList.remove("js");
+          if (!root.hasAttribute("data-ready")) root.classList.remove("js");
         });
       })();
     </script>
+    <script src="/assets/js/main.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <nav aria-label="Main">
-      <div class="inner">
-        <span class="nm">Cresencio Vázquez Flores</span>
-        <div class="lk">
+    <nav class="nav" aria-label="Main">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top">Cresencio Vázquez Flores</a>
+        <div class="nav-links" id="nav-links">
+          <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#personal">Personal</a>
-          <a href="#about">About</a>
           <a href="#experience">Experience</a>
-          <a href="#contact" class="mail">Contact</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
         </div>
-        <!-- Sibling of .lk, not a child: .lk hides its links under 600px and a
-         language switcher that vanishes on mobile is no switcher at all.
-         No navigator.language redirect — the reader chooses. -->
         <div class="lang" role="group" aria-label="Language">
-          <a href="/" hreflang="en" lang="en"  aria-current="true">EN</a>
+          <a href="/" hreflang="en" lang="en" aria-current="true">EN</a>
           <span class="sep" aria-hidden="true">|</span>
-          <a href="/es/" hreflang="es" lang="es" >ES</a>
+          <a href="/es/" hreflang="es" lang="es">ES</a>
         </div>
-        <!-- aria-pressed and aria-label are both set by theme.js before the
-         button is revealed, so the markup here is only a starting point.
-         Note the pairing is intentionally redundant: the label names the
-         action, aria-pressed reports the state. -->
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-pressed="false"
-          aria-label="Switch to dark theme"
-          data-label-dark="Switch to dark theme"
-          data-label-light="Switch to light theme"
-        >
-          <svg
-            class="i-moon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg
-            class="i-sun"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-            />
-          </svg>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+          <span class="box">
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+          <span class="box"><span class="bars" aria-hidden="true"></span></span>
         </button>
       </div>
     </nav>
 
     <main id="main">
-      <header>
+      <header class="hero" id="top">
         <div class="wrap">
-          <div class="avail reveal">
-            <span class="dot"></span> Available for senior full-stack roles · Remote
+          <p class="avail enter" style="--i:0"><span class="dot" aria-hidden="true"></span>Available for senior full-stack roles · Remote</p>
+          <h1 class="enter" style="--i:1">Senior <span class="nb">full-stack</span> engineer <br>building web &amp; mobile products <em>end to end.</em></h1>
+          <div class="hero-row">
+            <p class="lead enter" style="--i:2">8+ years shipping production software — from consumer marketplaces and mobile apps to <b>billing systems</b> and internal platforms. Core engineer behind <b>Spot2Nite</b> &amp; <b>FleetSync</b>.</p>
+            <div class="cta enter" style="--i:3">
+              <a class="btn primary" href="mailto:cresenciofl@icloud.com">cresenciofl@icloud.com</a>
+              <a class="btn" href="https://www.linkedin.com/in/cresenciof/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a>
+              <a class="btn" href="https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view" target="_blank" rel="noopener noreferrer">CV (PDF) <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a>
+              <a class="tlink" href="#work"><span class="t">Selected work</span> <span class="arr down" aria-hidden="true">↓</span></a>
+            </div>
           </div>
-          <h1 class="reveal">Senior full-stack engineer<br>building web &amp; mobile products <em>end to end.</em></h1>
-          <p class="reveal">8+ years shipping production software — from consumer marketplaces and mobile apps to <b>billing systems</b> and internal platforms. Core engineer behind <b>Spot2Nite</b> &amp; <b>FleetSync</b>.</p>
-          <div class="hero-links reveal">
-            <a href="#work">Selected work</a>
-            <a href="mailto:cresenciofl@icloud.com">cresenciofl@icloud.com</a>
-            <a
-              href="https://www.linkedin.com/in/cresenciof/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">(opens in a new tab)</span></a
-            >
-            <a
-              href="https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              >CV (PDF) <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">(opens in a new tab)</span></a
-            >
-          </div>
-          <div class="stats reveal">
-            <div class="s"><b>8+</b><span>years shipping</span></div>
-            <div class="s"><b>~100×</b><span>web channel growth</span></div>
-            <div class="s"><b>35K+</b><span>bookings powered</span></div>
-            <div class="s"><b>2</b><span>products end-to-end</span></div>
-          </div>
+          <dl class="stats enter" style="--i:4">
+            <div class="stat"><dt>years shipping</dt><dd>8+</dd></div>
+            <div class="stat"><dt>web channel growth</dt><dd>~100×</dd></div>
+            <div class="stat"><dt>bookings powered</dt><dd>35K+</dd></div>
+            <div class="stat"><dt>products end-to-end</dt><dd>2</dd></div>
+          </dl>
         </div>
       </header>
 
-      <section id="about">
-        <div class="wrap">
-          <h2 class="lead reveal">About</h2>
+      <section class="sec" id="about" aria-labelledby="about-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="about-h"><span class="no" aria-hidden="true">01</span>About</h2></div>
           <div class="prose reveal">
             <p>I own features from problem definition and UX through architecture, implementation and deployment. From 2021 to 2026 I was a core engineer at Spot2Nite, working across <b>React &amp; Next.js</b> on the front end and <b>Node.js &amp; Elixir/Phoenix</b> on the back.</p>
             <p>What I enjoy most is the hard, end-to-end problem — native modules and geofencing, billing engines, real-time systems, the "simple-looking but deep" ones. Over the past year I've made <b>AI-assisted development (Claude Code)</b> part of my daily workflow. I care about security, performance and maintainability, and I've thrived in async remote teams for years.</p>
@@ -289,326 +237,168 @@
         </div>
       </section>
 
-      <section id="work">
+      <section class="sec" id="work" aria-labelledby="work-h">
         <div class="wrap">
-          <h2 class="lead reveal">Selected work</h2>
-          <!-- A project gets a screenshot and a links row only when it has a
-         live, public destination. Entries for retired or internal work stay
-         text-only rather than linking somewhere that no longer exists.
-         Screenshots are 1200x750 WebP in assets/work/. -->
-          <div class="work reveal">
-            <article class="item">
-              <span class="yr">2021–26</span>
-              <div>
+          <div class="sec-head reveal"><h2 class="eyebrow" id="work-h"><span class="no" aria-hidden="true">02</span>Selected work</h2></div>
+          <ol class="cases">
+            <li>
+              <article class="case feature reveal">
+                <p class="case-top"><span class="no" aria-hidden="true">01</span><span class="yr">2021–26</span></p>
                 <h3>Spot2Nite</h3>
-                <div class="desc">Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.</div>
-                <img
-                  class="shot"
-                  src="/assets/work/spot2nite.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Spot2Nite search results: campground listings with photos and nightly prices beside a map of the United States dense with priced pins."
-                />
-                <div class="stk chips">
-                  <span>React Native</span><span>Next.js</span
-                  ><span>Elixir/Phoenix</span><span>GraphQL</span
-                  ><span>Stripe</span><span>AWS</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://www.spot2nite.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live site <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                  <a
-                    href="https://apps.apple.com/us/app/spot2nite/id1498965066"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >App Store <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.spot2nite"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Google Play <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2025–26</span>
-              <div>
+                <p class="desc">Real-time RV booking marketplace (iOS, Android, web). Built the web booking flow (→ primary channel, ~100× yr 1), native geofencing modules, and a Stripe subscription &amp; billing engine.</p>
+              <figure class="shot">
+                <img src="/assets/work/spot2nite.webp" srcset="/assets/work/spot2nite-800.webp 800w, /assets/work/spot2nite.webp 1200w" sizes="(min-width: 1120px) 570px, (min-width: 900px) 52vw, calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt="Spot2Nite search results: campground listings with photos and nightly prices beside a map of the United States dense with priced pins.">
+              </figure>
+                <dl class="meta">
+                  <div><dt>Role</dt><dd>Senior Full-Stack Software Engineer (2023–), Software Engineer (2021–23) · Remote <span class="org">· Spot2Nite Inc.</span></dd></div>
+                  <div><dt>Outcome</dt><dd class="out">Web booking flow → primary channel, ~100× yr 1</dd></div>
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>React Native</li><li>Next.js</li><li>Elixir/Phoenix</li><li>GraphQL</li><li>Stripe</li><li>AWS</li></ul></dd></div>
+                  <div><dt>Links</dt><dd><div class="links"><a class="tlink" href="https://www.spot2nite.com/" target="_blank" rel="noopener noreferrer"><span class="t">Live site</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a><a class="tlink" href="https://apps.apple.com/us/app/spot2nite/id1498965066" target="_blank" rel="noopener noreferrer"><span class="t">App Store</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a><a class="tlink" href="https://play.google.com/store/apps/details?id=com.spot2nite" target="_blank" rel="noopener noreferrer"><span class="t">Google Play</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a></div></dd></div>
+                </dl>
+              </article>
+            </li>
+            <li>
+              <article class="case feature reveal">
+                <p class="case-top"><span class="no" aria-hidden="true">02</span><span class="yr">2025–26</span></p>
                 <h3>FleetSync</h3>
-                <div class="desc">Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.</div>
-                <img
-                  class="shot"
-                  src="/assets/work/fleetsync.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar."
-                />
-                <div class="stk chips">
-                  <span>Next.js</span><span>Turborepo</span><span>Node.js</span
-                  ><span>Stripe</span><span>SendGrid</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://fleet-sync.co/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live site <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2020–21</span>
-              <div>
+                <p class="desc">Fleet-management SaaS built end-to-end: Stripe billing, plan gating, a unified SMS/CRM inbox, embeddable widgets, custom-domain automation and inbound email.</p>
+              <figure class="shot">
+                <img src="/assets/work/fleetsync.webp" srcset="/assets/work/fleetsync-800.webp 800w, /assets/work/fleetsync.webp 1200w" sizes="(min-width: 1120px) 570px, (min-width: 900px) 52vw, calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt="Fleetsync marketing page showing the fleet operations dashboard with a reservation calendar.">
+              </figure>
+                <dl class="meta">
+                  <div><dt>Role</dt><dd>Core engineer</dd></div>
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>Next.js</li><li>Turborepo</li><li>Node.js</li><li>Stripe</li><li>SendGrid</li></ul></dd></div>
+                  <div><dt>Links</dt><dd><div class="links"><a class="tlink" href="https://fleet-sync.co/" target="_blank" rel="noopener noreferrer"><span class="t">Live site</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a></div></dd></div>
+                </dl>
+              </article>
+            </li>
+          </ol>
+          <ol class="case-grid" start="3">
+            <li>
+              <article class="case reveal">
+                <p class="case-top"><span class="no" aria-hidden="true">03</span><span class="yr">2020–21</span></p>
                 <h3>Reciprocal</h3>
-                <div class="desc">A reservations platform for golf clubs — a React Native app for tee-time booking and a companion web app for location-based club search.</div>
-                <div class="stk chips">
-                  <span>React Native</span><span>React</span
-                  ><span>Node.js</span>
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2019–20</span>
-              <div>
+                <p class="desc">A reservations platform for golf clubs — a React Native app for tee-time booking and a companion web app for location-based club search.</p>
+                <dl class="meta">
+                  <div><dt>Role</dt><dd>Software Development Consultant <span class="org">· Pingala</span></dd></div>
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>React Native</li><li>React</li><li>Node.js</li></ul></dd></div>
+                </dl>
+              </article>
+            </li>
+            <li>
+              <article class="case reveal">
+                <p class="case-top"><span class="no" aria-hidden="true">04</span><span class="yr">2019–20</span></p>
                 <h3>Drilling Simulation Platform</h3>
-                <div class="desc">Real-time 3D platform rendering wells &amp; rigs, simulating wellbore deviations from geological data to anticipate maintenance.</div>
-                <div class="stk chips">
-                  <span>Vue.js</span><span>Node/Express</span
-                  ><span>WebSockets</span><span>Three.js</span>
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2018–20</span>
-              <div>
+                <p class="desc">Real-time 3D platform rendering wells &amp; rigs, simulating wellbore deviations from geological data to anticipate maintenance.</p>
+                <dl class="meta">
+                  <div><dt>Role</dt><dd>Software Development Consultant <span class="org">· Broxia Intelligence</span></dd></div>
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>Vue.js</li><li>Node/Express</li><li>WebSockets</li><li>Three.js</li></ul></dd></div>
+                </dl>
+              </article>
+            </li>
+            <li>
+              <article class="case reveal">
+                <p class="case-top"><span class="no" aria-hidden="true">05</span><span class="yr">2018–20</span></p>
                 <h3>Telweb &amp; Colegio Inglés</h3>
-                <div class="desc">A CRM for 1,000+ ISP subscribers (MikroTik RouterOS), a school admin system + POS, and an Altan Redes MVNO telephony integration (to UAT).</div>
-                <div class="stk chips">
-                  <span>Next.js</span><span>NestJS</span><span>Laravel</span
-                  ><span>MikroTik RouterOS</span>
-                </div>
-              </div>
-            </article>
-          </div>
+                <p class="desc">A CRM for 1,000+ ISP subscribers (MikroTik RouterOS), a school admin system + POS, and an Altan Redes MVNO telephony integration (to UAT).</p>
+                <dl class="meta">
+                  <div><dt>Role</dt><dd>Web Programmer <span class="org">· Colegio Inglés · Telweb</span></dd></div>
+                  <div><dt>Outcome</dt><dd class="out">CRM for 1,000+ ISP subscribers</dd></div>
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>Next.js</li><li>NestJS</li><li>Laravel</li><li>MikroTik RouterOS</li></ul></dd></div>
+                </dl>
+              </article>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section id="personal">
+      <section class="sec" id="personal" aria-labelledby="personal-h">
         <div class="wrap">
-          <h2 class="lead reveal">Personal projects</h2>
+          <div class="sec-head reveal"><h2 class="eyebrow" id="personal-h"><span class="no" aria-hidden="true">03</span>Personal projects</h2></div>
           <p class="intro reveal">Built outside of work, on my own time, and shipped. Both are publicly live — one open source and installable, the other running at its own domain — so nothing here needs to be taken on faith.</p>
-          <div class="work reveal">
-            <article class="item">
-              <span class="yr">2026</span>
-              <div>
+          <ol class="pair">
+            <li>
+              <article class="case reveal">
+              <figure class="shot">
+                <img src="/assets/work/echo-script.webp" srcset="/assets/work/echo-script-800.webp 800w, /assets/work/echo-script.webp 1200w" sizes="(min-width: 1120px) 485px, (min-width: 800px) 44vw, calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt="Echo Script transcribing an audio file, with timestamped transcript lines appearing beside a job list and progress bar.">
+              </figure>
+                <p class="case-top"><span class="no" aria-hidden="true">01</span><span class="yr">2026</span></p>
                 <h3>Echo Script</h3>
-                <div class="desc">Open-source macOS transcription app. Whisper runs fully offline on Apple Silicon through Apple's MLX; a Tauri/Rust shell spawns a Python sidecar and streams decoded segments live over local SSE. Distributed as a Homebrew cask.</div>
-                <img
-                  class="shot"
-                  src="/assets/work/echo-script.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Echo Script transcribing an audio file, with timestamped transcript lines appearing beside a job list and progress bar."
-                />
-                <div class="stk chips">
-                  <span>Tauri</span><span>Rust</span><span>React</span
-                  ><span>TypeScript</span><span>Python</span><span>FastAPI</span
-                  ><span>MLX</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://github.com/cresenciof/echo-script"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                  <a
-                    href="https://github.com/cresenciof/echo-script/releases"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Releases <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="item">
-              <span class="yr">2026</span>
-              <div>
+                <p class="desc">Open-source macOS transcription app. Whisper runs fully offline on Apple Silicon through Apple's MLX; a Tauri/Rust shell spawns a Python sidecar and streams decoded segments live over local SSE. Distributed as a Homebrew cask.</p>
+                <dl class="meta">
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>Tauri</li><li>Rust</li><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>MLX</li></ul></dd></div>
+                  <div><dt>Links</dt><dd><div class="links"><a class="tlink" href="https://github.com/cresenciof/echo-script" target="_blank" rel="noopener noreferrer"><span class="t">Source</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a><a class="tlink" href="https://github.com/cresenciof/echo-script/releases" target="_blank" rel="noopener noreferrer"><span class="t">Releases</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a></div></dd></div>
+                </dl>
+              </article>
+            </li>
+            <li>
+              <article class="case reveal">
+              <figure class="shot">
+                <img src="/assets/work/qr-studio.webp" srcset="/assets/work/qr-studio-800.webp 800w, /assets/work/qr-studio.webp 1200w" sizes="(min-width: 1120px) 485px, (min-width: 800px) 44vw, calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt="QR Studio landing page with a live preview panel rendering a generated dynamic QR code.">
+              </figure>
+                <p class="case-top"><span class="no" aria-hidden="true">02</span><span class="yr">2026</span></p>
                 <h3>QR Studio</h3>
-                <div class="desc">Dynamic QR code platform: on-brand code design, geography-based routing, and per-scan analytics. Codes stay editable after printing, so the destination can change without reissuing the code.</div>
-                <img
-                  class="shot"
-                  src="/assets/work/qr-studio.webp"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  alt="QR Studio landing page with a live preview panel rendering a generated dynamic QR code."
-                />
-                <div class="stk chips">
-                  <span>Next.js</span><span>MongoDB</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://qrstudio.functionalforge.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live site <span aria-hidden="true">↗</span
-                    ><span class="visually-hidden">(opens in a new tab)</span></a
-                  >
-                </div>
-              </div>
-            </article>
+                <p class="desc">Dynamic QR code platform: on-brand code design, geography-based routing, and per-scan analytics. Codes stay editable after printing, so the destination can change without reissuing the code.</p>
+                <dl class="meta">
+                  <div><dt>Stack</dt><dd><ul class="chips"><li>Next.js</li><li>MongoDB</li></ul></dd></div>
+                  <div><dt>Links</dt><dd><div class="links"><a class="tlink" href="https://qrstudio.functionalforge.dev" target="_blank" rel="noopener noreferrer"><span class="t">Live site</span> <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a></div></dd></div>
+                </dl>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" id="experience" aria-labelledby="experience-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="experience-h"><span class="no" aria-hidden="true">04</span>Experience</h2></div>
+          <ol class="xp reveal">
+            <li><span class="when">2021 — Aug 2026</span><span class="co">Spot2Nite Inc.</span><span class="rl">Senior Full-Stack Software Engineer (2023–), Software Engineer (2021–23) · Remote</span></li>
+            <li><span class="when">2020 — Present</span><span class="co">Foxlabs Developers</span><span class="rl">Co-founder / Lead Software Engineer</span></li>
+            <li><span class="when">2020 — 2021</span><span class="co">Pingala</span><span class="rl">Software Development Consultant — Reciprocal</span></li>
+            <li><span class="when">2019 — 2020</span><span class="co">Broxia Intelligence</span><span class="rl">Software Development Consultant — 3D drilling simulation</span></li>
+            <li><span class="when">2018 — 2020</span><span class="co">Colegio Inglés · Telweb</span><span class="rl">Web Programmer — ISP CRM, POS, MVNO</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" id="skills" aria-labelledby="skills-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="skills-h"><span class="no" aria-hidden="true">05</span>Skills</h2></div>
+          <div class="skills reveal">
+            <div class="skill"><h3>Frontend</h3><ul class="chips"><li>React</li><li>Next.js</li><li>React Native</li><li>TypeScript</li><li>Vue.js</li><li>Three.js</li></ul></div>
+            <div class="skill"><h3>Backend</h3><ul class="chips"><li>Node.js</li><li>Express</li><li>NestJS</li><li>Elixir/Phoenix</li><li>GraphQL</li><li>REST</li><li>Laravel</li></ul></div>
+            <div class="skill"><h3>Data &amp; Cloud</h3><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Mnesia</li><li>AWS</li><li>Vercel</li><li>CI/CD</li><li>OpenTelemetry</li></ul></div>
+            <div class="skill"><h3>Product</h3><ul class="chips"><li>Stripe</li><li>WebSockets</li><li>SSR</li><li>SEO</li><li>Testing</li><li>Security</li><li>AI-assisted dev (Claude Code)</li></ul></div>
+            <div class="skill wide"><h3>Education</h3><p>B.Eng. Computer Systems (ITSR, 2017) · English B2 (EF SET, 2024)</p></div>
           </div>
         </div>
       </section>
 
-      <section id="experience">
-        <div class="wrap">
-          <h2 class="lead reveal">Experience</h2>
-          <div class="xp reveal">
-            <div class="row">
-              <div class="when">2021 — Aug 2026</div>
-              <div>
-                <div class="co">Spot2Nite Inc.</div>
-                <div class="rl">Senior Full-Stack Software Engineer (2023–), Software Engineer (2021–23) · Remote</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">2020 — Present</div>
-              <div>
-                <div class="co">Foxlabs Developers</div>
-                <div class="rl">Co-founder / Lead Software Engineer</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">2020 — 2021</div>
-              <div>
-                <div class="co">Pingala</div>
-                <div class="rl">Software Development Consultant — Reciprocal</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">2019 — 2020</div>
-              <div>
-                <div class="co">Broxia Intelligence</div>
-                <div class="rl">Software Development Consultant — 3D drilling simulation</div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="when">2018 — 2020</div>
-              <div>
-                <div class="co">Colegio Inglés · Telweb</div>
-                <div class="rl">Web Programmer — ISP CRM, POS, MVNO</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills">
-        <div class="wrap">
-          <h2 class="lead reveal">Skills</h2>
+      <section class="sec contact" id="contact" aria-labelledby="contact-h">
+        <div class="wrap rail">
+          <div class="sec-head reveal"><h2 class="eyebrow" id="contact-h"><span class="no" aria-hidden="true">06</span>Contact</h2></div>
           <div class="reveal">
-            <div class="skillrow">
-              <div class="k">Frontend</div>
-              <div class="v chips">
-                <span>React</span><span>Next.js</span><span>React Native</span
-                ><span>TypeScript</span><span>Vue.js</span><span>Three.js</span>
-              </div>
+            <p class="statement">Let's build something.<br>Say hi at <a href="mailto:cresenciofl@icloud.com">cresenciofl@icloud.com</a></p>
+            <p class="sub">Open to senior full-stack roles (remote). I reply fast.</p>
+            <div class="cta">
+              <button type="button" class="btn primary copy-btn" data-copy="cresenciofl@icloud.com" data-done="Email address copied." data-fail="Copy failed. Select the address above instead." hidden>Copy email</button>
+              <a class="btn" href="https://www.linkedin.com/in/cresenciof/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a>
+              <a class="btn" href="https://github.com/cresenciof" target="_blank" rel="noopener noreferrer">GitHub <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a>
+              <a class="btn" href="https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view" target="_blank" rel="noopener noreferrer">CV (PDF) <span class="arr" aria-hidden="true">↗</span><span class="vh">(opens in a new tab)</span></a>
             </div>
-            <div class="skillrow">
-              <div class="k">Backend</div>
-              <div class="v chips">
-                <span>Node.js</span><span>Express</span><span>NestJS</span
-                ><span>Elixir/Phoenix</span><span>GraphQL</span><span>REST</span
-                ><span>Laravel</span>
-              </div>
-            </div>
-            <div class="skillrow">
-              <div class="k">Data &amp; Cloud</div>
-              <div class="v chips">
-                <span>PostgreSQL</span><span>MySQL</span><span>Mnesia</span
-                ><span>AWS</span><span>Vercel</span><span>CI/CD</span
-                ><span>OpenTelemetry</span>
-              </div>
-            </div>
-            <div class="skillrow">
-              <div class="k">Product</div>
-              <div class="v chips">
-                <span>Stripe</span><span>WebSockets</span><span>SSR</span
-                ><span>SEO</span><span>Testing</span><span>Security</span
-                ><span>AI-assisted dev (Claude Code)</span>
-              </div>
-            </div>
-            <div class="skillrow">
-              <div class="k">Education</div>
-              <div class="v">B.Eng. Computer Systems (ITSR, 2017) · English B2 (EF SET, 2024)</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="contact">
-        <div class="wrap reveal">
-          <h2 class="lead">Contact</h2>
-          <p class="statement">Let's build something.<br>Say hi at <a href="mailto:cresenciofl@icloud.com" class="big">cresenciofl@icloud.com</a></p>
-          <div class="sub">Open to senior full-stack roles (remote). I reply fast.</div>
-          <div class="row">
-            <a
-              href="https://www.linkedin.com/in/cresenciof/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">(opens in a new tab)</span></a
-            >
-            <a
-              href="https://github.com/cresenciof"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">(opens in a new tab)</span></a
-            >
-            <a
-              href="https://drive.google.com/file/d/1iwnSgtmVdzbSRPjUsln57xMQmwDh2ek8/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              >CV (PDF) <span aria-hidden="true">↗</span
-              ><span class="visually-hidden">(opens in a new tab)</span></a
-            >
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
+    <footer class="foot">
       <div class="wrap">
         <span>© <span id="year">2026</span> Cresencio Vázquez Flores</span>
         <span>Cancún, México · Remote</span>
       </div>
     </footer>
-
-    <script src="/assets/js/reveal.js"></script>
-    <script src="/assets/js/year.js"></script>
-    <script src="/assets/js/theme.js"></script>
 
     <!-- Vercel Web Analytics and Speed Insights. The inline shims queue any
      calls made before the deferred scripts finish loading. Both paths only
