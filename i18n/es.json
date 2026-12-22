@@ -166,8 +166,33 @@
   },
   "personal": {
     "heading": "Proyectos personales",
-    "intro": "Hechos fuera del trabajo, en mi tiempo libre, y publicados. Los dos están en vivo — uno open source e instalable, y el otro corriendo en su propio dominio — así que no tienes que creer en mi palabra: puedes probarlos.",
+    "intro": "Hechos fuera del trabajo, en mi tiempo libre, y publicados. Los tres están en vivo — uno open source e instalable, uno en Google Play y otro corriendo en su propio dominio — así que no tienes que creer en mi palabra: puedes probarlos.",
     "items": [
+      {
+        "year": "2026",
+        "name": "Alpha Training Club",
+        "shot": "alpha-training-club",
+        "alt": "Alpha Training Club en el teléfono: la pantalla Hoy con el entrenamiento del día, el Modo Gym con una serie lista para registrar y el resumen de Progreso.",
+        "description": "App de entrenamiento de fuerza, ya en Google Play (iPhone, próximamente): te dice qué toca hoy, sube la carga por ti y funciona sin cuenta y sin conexión. Gratis.",
+        "stack": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "SQLite",
+          "Drizzle",
+          "Zustand"
+        ],
+        "links": [
+          {
+            "label": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=app.alphatraining.club"
+          },
+          {
+            "kind": "live",
+            "url": "https://alphatraining.app/"
+          }
+        ]
+      },
       {
         "year": "2026",
         "name": "Echo Script",

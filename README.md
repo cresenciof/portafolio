@@ -127,6 +127,10 @@ at the same position:
   differ.
 - The first two `work.items` get the wide featured layout (`FEATURED` in
   `build.js`); the rest go to the grid.
+- `personal.items` lays out in two columns; with three or more entries it
+  switches to three columns from 1000px (`TRIO_AT` in `build.js`, the
+  `.trio` rules in `site.css`), so no entry is left alone on a second row.
+  Its screenshots use the `sizes` of the active layout.
 
 ### Adding a new piece of text
 

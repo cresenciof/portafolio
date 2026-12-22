@@ -166,8 +166,33 @@
   },
   "personal": {
     "heading": "Personal projects",
-    "intro": "Built outside of work, on my own time, and shipped. Both are publicly live — one open source and installable, the other running at its own domain — so nothing here needs to be taken on faith.",
+    "intro": "Built outside of work, on my own time, and shipped. All three are publicly live — one open source and installable, one on Google Play, and one running at its own domain — so nothing here needs to be taken on faith.",
     "items": [
+      {
+        "year": "2026",
+        "name": "Alpha Training Club",
+        "shot": "alpha-training-club",
+        "alt": "Alpha Training Club on a phone: the Today screen with the day's workout, Gym Mode with a set ready to log, and the Progress summary.",
+        "description": "Strength-training app, now on Google Play (iPhone coming soon): it tells you what to train today, raises the load for you, and works without an account and offline. Free.",
+        "stack": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "SQLite",
+          "Drizzle",
+          "Zustand"
+        ],
+        "links": [
+          {
+            "label": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=app.alphatraining.club"
+          },
+          {
+            "kind": "live",
+            "url": "https://alphatraining.app/"
+          }
+        ]
+      },
       {
         "year": "2026",
         "name": "Echo Script",
